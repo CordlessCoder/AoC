@@ -1,6 +1,7 @@
 //! `aoc`: the command behind `cargo today`, `cargo solve` and the other aliases in
 //! `.cargo/config.toml`.
 
+mod compare;
 mod dispatch;
 mod instructions;
 mod report;
@@ -121,6 +122,8 @@ enum Command {
     },
     /// Count instructions with Gungraun (Callgrind).
     Instructions(instructions::Args),
+    /// Compare implementations of one puzzle across languages.
+    Compare(compare::Args),
     /// Regenerate reports from the snapshots in reports/data.
     Report {
         /// Fail if a generated file is out of date instead of writing it.
@@ -247,6 +250,7 @@ fn run(command: Command) -> Result<ExitCode> {
             return dispatch::run_year(year, &build, &args);
         }
         Command::Instructions(args) => return instructions::run(&config, args),
+        Command::Compare(args) => return compare::run(&config, args),
         Command::Report { check } => return report::generate(check),
     }
     Ok(ExitCode::SUCCESS)

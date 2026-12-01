@@ -1,0 +1,297 @@
+# 2023 day 1: implementations compared by `cargo compare 01 --year 2023`.
+#
+# Each [[impl]] gets the puzzle input on stdin. `dir` is relative to the repository root, and
+# `build` and `run` run there. A command is an argv array, or { shell = "..." } run with sh -c.
+# `protocol = "batch"` means the program speaks the batch protocol of
+# crates/aoc-harness/src/adapter.rs when AOC_BENCH=1 and prints just the answer otherwise; such
+# entries take part in both modes. "legacy" programs print their answer somewhere in their
+# output, found with `answer_regex`, and take part in process mode only.
+#
+# Most entries came from AoCopt, where the solutions are public domain (comparisons/UNLICENSE).
+
+# Answers for the public examples, checked before ranking.
+[expected.example]
+1 = "142"
+2 = "281"
+
+# On a real input, answers come from data/answers/2023/01-<part>.txt when present (kept out of
+# Git), else from this implementation's answer in the same run.
+[reference]
+1 = "rust-naive"
+
+[[impl]]
+id = "rust-naive"
+part = 1
+language = "Rust"
+toolchain = ["rustc", "--version"]
+flags = "bench profile, target-cpu=x86-64-v3"
+dir = "."
+build = ["cargo", "build", "--quiet", "--profile", "bench", "-p", "aoc-2023"]
+run = ["target/release/aoc-2023", "adapter", "2023/day01/part1"]
+protocol = "batch"
+
+[[impl]]
+id = "rust-onepass"
+part = 1
+language = "Rust"
+toolchain = ["rustc", "--version"]
+flags = "bench profile, target-cpu=x86-64-v3"
+dir = "."
+build = ["cargo", "build", "--quiet", "--profile", "bench", "-p", "aoc-2023"]
+run = ["target/release/aoc-2023", "adapter", "2023/day01/part1_onepass"]
+protocol = "batch"
+
+[[impl]]
+id = "rust-manual-simd"
+part = 1
+language = "Rust"
+toolchain = ["rustc", "--version"]
+flags = "bench profile, target-cpu=x86-64-v3"
+dir = "."
+build = ["cargo", "build", "--quiet", "--profile", "bench", "-p", "aoc-2023"]
+run = ["target/release/aoc-2023", "adapter", "2023/day01/part1_manual_simd"]
+protocol = "batch"
+
+[[impl]]
+id = "rust-regex"
+part = 1
+language = "Rust"
+toolchain = ["rustc", "--version"]
+flags = "bench profile, target-cpu=x86-64-v3"
+dir = "."
+build = ["cargo", "build", "--quiet", "--profile", "bench", "-p", "aoc-2023"]
+run = ["target/release/aoc-2023", "adapter", "2023/day01/part1_regex"]
+protocol = "batch"
+
+[[impl]]
+id = "rust-iterative"
+part = 1
+language = "Rust"
+toolchain = ["rustc", "--version"]
+flags = "bench profile, target-cpu=x86-64-v3"
+dir = "."
+build = ["cargo", "build", "--quiet", "--profile", "bench", "-p", "aoc-2023"]
+run = ["target/release/aoc-2023", "adapter", "2023/day01/part1_iterative"]
+protocol = "batch"
+
+[[impl]]
+id = "rust-stdsimd"
+part = 1
+language = "Rust"
+toolchain = ["rustc", "+nightly", "--version"]
+flags = "bench profile, target-cpu=x86-64-v3, nightly"
+dir = "."
+env = { CARGO_TARGET_DIR = "target/compare/nightly" }
+build = [
+    "cargo", "+nightly", "build", "--quiet", "--profile", "bench", "-p", "aoc-2023",
+    "--features", "nightly",
+]
+run = ["target/compare/nightly/release/aoc-2023", "adapter", "2023/day01/part1_stdsimd"]
+protocol = "batch"
+
+# The two C builds share a source directory, so each writes its own output directory.
+[[impl]]
+id = "c-gcc"
+part = 1
+language = "C"
+toolchain = ["gcc", "--version"]
+flags = "-O3 -march=x86-64-v3"
+dir = "comparisons/2023/01/c"
+build = [
+    "make", "-s", "CC=gcc", "CFLAGS=-Wall -Wpedantic -O3 -march=x86-64-v3", "TARGET_DIR=target/gcc",
+    "build", "adapter",
+]
+run = ["target/gcc/adapter"]
+protocol = "batch"
+
+[[impl]]
+id = "c-clang"
+part = 1
+language = "C"
+toolchain = ["clang", "--version"]
+flags = "-O3 -march=x86-64-v3"
+dir = "comparisons/2023/01/c"
+build = [
+    "make", "-s", "CC=clang", "CFLAGS=-Wall -Wpedantic -O3 -march=x86-64-v3",
+    "TARGET_DIR=target/clang", "build", "adapter",
+]
+run = ["target/clang/adapter"]
+protocol = "batch"
+
+[[impl]]
+id = "python-iterators"
+part = 1
+language = "Python"
+toolchain = ["python3", "--version"]
+dir = "comparisons/2023/01/python"
+run = ["python3", "adapter_part1.py"]
+protocol = "batch"
+
+[[impl]]
+id = "python-iterators"
+part = 2
+language = "Python"
+toolchain = ["python3", "--version"]
+dir = "comparisons/2023/01/python"
+run = ["python3", "d1p2.py"]
+protocol = "legacy"
+
+[[impl]]
+id = "cpp-file-input"
+part = 1
+language = "C++"
+toolchain = ["g++", "--version"]
+flags = "-O3 -march=x86-64-v3"
+dir = "comparisons/2023/01/cpp"
+build = { shell = "mkdir -p target && g++ -O3 -march=x86-64-v3 AoC1.cpp -o target/aoc1" }
+run = { shell = "cat > puzzleinput.txt && ./target/aoc1" }
+protocol = "legacy"
+answer_regex = '(\d+)'
+note = "Unfinished in AoCopt: counts only lines that start and end with a digit. Reads its input from a file, so process time includes writing that file."
+
+[[impl]]
+id = "go-basic"
+part = 1
+language = "Go"
+toolchain = ["go", "version"]
+flags = "-ldflags='-s -w'"
+dir = "comparisons/2023/01/go-basic"
+build = { shell = "go build -ldflags='-s -w'" }
+run = ["./program"]
+protocol = "legacy"
+
+[[impl]]
+id = "go-onepass"
+part = 1
+language = "Go"
+toolchain = ["go", "version"]
+flags = "-ldflags='-s -w'"
+dir = "comparisons/2023/01/go-onepass"
+build = { shell = "go build -ldflags='-s -w'" }
+run = ["./program"]
+protocol = "legacy"
+
+[[impl]]
+id = "haskell-naive"
+part = 1
+language = "Haskell"
+toolchain = ["stack", "--version"]
+dir = "comparisons/2023/01/haskell-naive"
+build = ["stack", "build"]
+run = ["stack", "run"]
+protocol = "legacy"
+note = "Runs through `stack run`, so process time includes stack."
+
+[[impl]]
+id = "haskell-recursive"
+part = 1
+language = "Haskell"
+toolchain = ["stack", "--version"]
+dir = "comparisons/2023/01/haskell-recursive"
+build = ["stack", "build"]
+run = ["stack", "run"]
+protocol = "legacy"
+note = "Runs through `stack run`, so process time includes stack."
+
+[[impl]]
+id = "elixir-comprehension"
+part = 1
+language = "Elixir"
+toolchain = ["elixir", "--version"]
+dir = "comparisons/2023/01/elixir"
+requires = ["mix"]
+build = { shell = "mix deps.get && MIX_ENV=prod mix escript.build" }
+run = ["./aoc", "d1_compr"]
+protocol = "legacy"
+note = "BEAM VM; process time includes VM start-up."
+
+[[impl]]
+id = "elixir-bitstring"
+part = 1
+language = "Elixir"
+toolchain = ["elixir", "--version"]
+dir = "comparisons/2023/01/elixir"
+requires = ["mix"]
+build = { shell = "mix deps.get && MIX_ENV=prod mix escript.build" }
+run = ["./aoc", "d1_no_regex"]
+protocol = "legacy"
+note = "BEAM VM; process time includes VM start-up."
+
+[[impl]]
+id = "elixir-flow"
+part = 1
+language = "Elixir"
+toolchain = ["elixir", "--version"]
+dir = "comparisons/2023/01/elixir"
+requires = ["mix"]
+build = { shell = "mix deps.get && MIX_ENV=prod mix escript.build" }
+run = ["./aoc", "d1_flow"]
+protocol = "legacy"
+note = "BEAM VM, parallel; process time includes VM start-up."
+
+[[impl]]
+id = "csharp-linq"
+part = 1
+language = "C#"
+toolchain = ["dotnet", "--version"]
+dir = "comparisons/2023/01/dotnet"
+build = ["dotnet", "build", "-c", "Release", "--nologo", "-v", "quiet"]
+run = ["dotnet", "bin/Release/net8.0/DayOne.dll"]
+# The project targets .NET 8; let it run on a newer installed runtime.
+env = { DOTNET_ROLL_FORWARD = "Major" }
+protocol = "legacy"
+note = "JIT; process time includes runtime start-up and the first, unwarmed solve."
+
+[[impl]]
+id = "scala-iterator"
+part = 1
+language = "Scala"
+toolchain = ["scala", "--version"]
+dir = "comparisons/2023/01/scala-iter"
+requires = ["sbt"]
+build = ["sbt", "package"]
+run = { shell = "if type scala3 >/dev/null 2>&1; then SCALA=scala3; else SCALA=scala; fi; $SCALA ./target/scala-3.4.0/aocone_3-0.jar" }
+protocol = "legacy"
+note = "JVM; process time includes JVM start-up and the first, unwarmed solve."
+
+[[impl]]
+id = "scala-native"
+part = 1
+language = "Scala Native"
+toolchain = ["sbt", "--version"]
+dir = "comparisons/2023/01/scala-iternative"
+build = ["sbt", "nativeLink"]
+run = ["./target/scala-3.3.1/iternative-out"]
+protocol = "legacy"
+
+[[impl]]
+id = "lua-regex"
+part = 1
+language = "Lua"
+toolchain = ["lua", "-v"]
+dir = "comparisons/2023/01/lua"
+build = ["make", "-s", "-C", "timing_lib", "build"]
+run = { shell = "lua -e 'package.cpath=\"timing_lib/target/?.so;\"..package.cpath' regex.lua" }
+protocol = "legacy"
+
+[[impl]]
+id = "lua-onepass"
+part = 1
+language = "Lua"
+toolchain = ["lua", "-v"]
+dir = "comparisons/2023/01/lua"
+build = ["make", "-s", "-C", "timing_lib", "build"]
+run = { shell = "lua -e 'package.cpath=\"timing_lib/target/?.so;\"..package.cpath' onepass.lua" }
+protocol = "legacy"
+note = "Unfinished in AoCopt: the loop reads each byte and does nothing with it."
+
+[[impl]]
+id = "luajit-regex"
+part = 1
+language = "LuaJIT"
+toolchain = ["luajit", "-v"]
+dir = "comparisons/2023/01/lua"
+build = ["make", "-s", "-C", "timing_lib", "build"]
+run = { shell = "luajit -e 'package.cpath=\"timing_lib/target/?.so;\"..package.cpath' regex.lua" }
+protocol = "legacy"
+note = "JIT; one solve, so it includes compilation."

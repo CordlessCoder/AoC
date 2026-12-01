@@ -1,0 +1,15 @@
+# Build output of the external toolchains.
+target/
+bin/
+obj/
+_build/
+deps/
+.stack-work/
+.bsp/
+.metals/
+.direnv/
+__pycache__/
+/2023/01/go-*/program
+/2023/01/elixir/aoc
+# The C++ solution reads its input from this file, which the manifest writes from stdin.
+puzzleinput.txt

@@ -20,6 +20,7 @@ time_safe = "run --quiet --release -p aoc-harness -- time"
 instructions = "run --quiet --release -p aoc-harness -- instructions -F unsafe_optimizations"
 instructions_safe = "run --quiet --release -p aoc-harness -- instructions"
 
+compare = "run --quiet --release -p aoc-harness -- compare"
 # `cargo report` is a built-in cargo command, so this alias has a different name.
 reports = "run --quiet --release -p aoc-harness -- report"
 

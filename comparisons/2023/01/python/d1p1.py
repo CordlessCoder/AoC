@@ -2,23 +2,29 @@
 from sys import stdin
 from time import time_ns
 
-input = stdin.buffer.read()
+def solve(input):
+    sum = 0
 
-start = time_ns()
+    for line in input.split(b"\n"):
+        digits = (c - 48 for c in line if 48 <= c <= 67)
+        digits_reversed = (c - 48 for c in reversed(line) if 48 <= c <= 67)
 
-sum = 0
+        first = next(digits, 0)
+        last = next(digits_reversed, first)
+
+        sum += first * 10 + last
+
+    return sum
 
 
-for line in input.split(b"\n"):
-    digits = (c - 48 for c in line if 48 <= c <= 67)
-    digits_reversed = (c - 48 for c in reversed(line) if 48 <= c <= 67)
+if __name__ == "__main__":
+    input = stdin.buffer.read()
 
-    first = next(digits, 0)
-    last = next(digits_reversed, first)
+    start = time_ns()
 
-    sum += first * 10 + last
+    sum = solve(input)
 
-end = time_ns()
+    end = time_ns()
 
-print(sum)
-print(end - start)
+    print(sum)
+    print(end - start)

@@ -6,6 +6,9 @@ TARGET_DIR ?= target
 build: set_up_target
 	$(CC) main.c -o $(TARGET_DIR)/d1p1 $(CFLAGS)
 
+adapter: set_up_target
+	$(CC) adapter.c -o $(TARGET_DIR)/adapter $(CFLAGS)
+
 set_up_target:
 	mkdir -p $(TARGET_DIR)
 
