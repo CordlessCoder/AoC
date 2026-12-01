@@ -13,6 +13,7 @@ use std::process::ExitCode;
 
 use anyhow::{Result, bail};
 use aoc_harness::adapter::{self, Settings};
+use aoc_harness::answers::{self, ExampleAnswers};
 use aoc_harness::config::Config;
 use aoc_harness::paths::{self, InputKind};
 use aoc_harness::provenance::{self, Provenance};
@@ -272,11 +273,9 @@ fn compare_part(
 
     // The expected answer: the example's, a private answer file, or the reference's.
     let expected: Option<(String, String)> = match args.input {
-        InputKind::Example => manifest
-            .expected
-            .example
-            .get(&part.get())
-            .map(|answer| (answer.clone(), "the manifest's example answer".to_owned())),
+        InputKind::Example => ExampleAnswers::load(year)?
+            .get(day, part)
+            .map(|answer| (answer.to_owned(), paths::show(&answers::path(year)))),
         InputKind::Real => {
             let file = paths::answer_path(year, day, part);
             if let Ok(answer) = fs::read_to_string(&file) {

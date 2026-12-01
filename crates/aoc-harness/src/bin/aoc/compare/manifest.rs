@@ -15,21 +15,11 @@ pub const LEGACY_ANSWER_REGEX: &str = r"(?m)[^\d]*(\d+)[^\d]+\d+.*";
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Manifest {
-    #[serde(default)]
-    pub expected: Expected,
     /// Implementation whose answer checks the others on a real input, by part.
     #[serde(default)]
     pub reference: BTreeMap<u8, String>,
     #[serde(rename = "impl")]
     pub impls: Vec<Impl>,
-}
-
-#[derive(Debug, Default, Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct Expected {
-    /// Answers for the public examples, by part.
-    #[serde(default)]
-    pub example: BTreeMap<u8, String>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]

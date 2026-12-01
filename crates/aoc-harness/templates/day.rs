@@ -12,13 +12,11 @@ mod tests {
 
     #[test]
     fn test_part_one() {
-        let result = part_one(&crate::example(%DAY_NUMBER%));
-        assert_eq!(result, None);
+        crate::check_example(%DAY_NUMBER%, 1, part_one);
     }
 
     #[test]
     fn test_part_two() {
-        let result = part_two(&crate::example(%DAY_NUMBER%));
-        assert_eq!(result, None);
+        crate::check_example(%DAY_NUMBER%, 2, part_two);
     }
 }

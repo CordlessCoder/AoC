@@ -7,7 +7,7 @@ use std::path::Path;
 
 use anyhow::{Context, Result, bail};
 use aoc_harness::config::Config;
-use aoc_harness::{Day, Year, paths};
+use aoc_harness::{Day, Year, answers, paths};
 
 const DAY_TEMPLATE: &str = include_str!("../../../templates/day.rs");
 const YEAR_FILES: [(&str, &str); 5] = [
@@ -72,6 +72,17 @@ pub fn scaffold(config: &Config, year: Year, day: Day, overwrite: bool) -> Resul
         println!(
             "Created empty example file \"{}\"",
             paths::show(&example_path)
+        );
+    }
+
+    let answers_path = answers::path(year);
+    let answers = fs::read_to_string(&answers_path).unwrap_or_default();
+    let with_day = add_answers_table(&answers, day);
+    if with_day != answers {
+        fs::write(&answers_path, with_day)?;
+        println!(
+            "Added [{module}] to \"{}\"; record the example's answers there",
+            paths::show(&answers_path)
         );
     }
 
@@ -152,6 +163,41 @@ fn wire_day(lib: &str, day: Day) -> Result<String> {
     Ok(out)
 }
 
+/// Adds an empty `[dayNN]` table to an example answers file, in day order. A day that already
+/// has a table is left as it is.
+fn add_answers_table(text: &str, day: Day) -> String {
+    let header = |line: &str| -> Option<u8> {
+        line.trim()
+            .strip_prefix("[day")?
+            .strip_suffix(']')?
+            .parse()
+            .ok()
+    };
+    let mut lines: Vec<&str> = text.lines().collect();
+    if lines.iter().any(|line| header(line) == Some(day.get())) {
+        return text.to_owned();
+    }
+    let table = format!("[{}]", day.module());
+    match lines
+        .iter()
+        .position(|line| header(line).is_some_and(|other| other > day.get()))
+    {
+        Some(at) => {
+            lines.insert(at, "");
+            lines.insert(at, &table);
+        }
+        None => {
+            if lines.last().is_some_and(|line| !line.trim().is_empty()) {
+                lines.push("");
+            }
+            lines.push(&table);
+        }
+    }
+    let mut out = lines.join("\n");
+    out.push('\n');
+    out
+}
+
 fn module_of_declaration(line: &str) -> Option<&str> {
     let name = line.strip_prefix("pub mod ")?.strip_suffix(';')?;
     (name.len() == 5 && name.starts_with("day")).then_some(name)
@@ -190,6 +236,23 @@ mod tests {
         assert_eq!(
             entries,
             ["1 => day01 [],", "3 => day03 [],", "12 => day12 [],"]
+        );
+    }
+
+    #[test]
+    fn answers_tables_go_in_day_order() {
+        let day = |d| Day::new(d).unwrap();
+        let first = add_answers_table("", day(3));
+        assert_eq!(first, "[day03]\n");
+        let both = add_answers_table(&first, day(1));
+        assert_eq!(both, "[day01]\n\n[day03]\n");
+        let recorded = "[day01]\npart1 = \"3\"\n";
+        let three = add_answers_table(recorded, day(3));
+        assert_eq!(three, "[day01]\npart1 = \"3\"\n\n[day03]\n");
+        assert_eq!(
+            add_answers_table(&three, day(1)),
+            three,
+            "existing table left alone"
         );
     }
 

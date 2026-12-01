@@ -9,13 +9,9 @@
 #
 # Most entries came from AoCopt, where the solutions are public domain (comparisons/UNLICENSE).
 
-# Answers for the public examples, checked before ranking.
-[expected.example]
-1 = "142"
-2 = "281"
-
-# On a real input, answers come from data/answers/2023/01-<part>.txt when present (kept out of
-# Git), else from this implementation's answer in the same run.
+# On an example, answers are checked against data/examples/2023/answers.toml. On a real input
+# they come from data/answers/2023/01-<part>.txt when present (kept out of Git), else from this
+# implementation's answer in the same run.
 [reference]
 1 = "rust-naive"
 

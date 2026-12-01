@@ -12,7 +12,7 @@ Integration is everything that connects a solution to the harness without being 
 
 - `pub mod dayNN;` lines and the `registry!` entries in a year's `src/lib.rs`
 - the year package's `Cargo.toml`, `src/main.rs` and `benches/`
-- where example files live and how they are named (`data/examples/<year>/<day>[-<part>].txt`)
+- where example files live and how they are named (`data/examples/<year>/<day>[-<part>].txt`), and the format of `answers.toml` beside them
 - whether a day module exposes `part_one(&str)` and `part_two(&str)` returning `Option<T: Display>`
 - which cases are registered for benchmarking, and whether a registered case is a stub
 - a comparison manifest's `dir`, `build`, `run`, `protocol` and `answer_regex`
@@ -22,7 +22,7 @@ A harness change that forces a mechanical edit across years (a renamed macro, a 
 
 ## What agents do not do unless asked
 
-Solution territory is the body of every day module and its helpers, the example tests' expected values, solution dependencies, and every implementation under `comparisons/<year>/<day>/`. In solution territory, without an explicit request, agents do not:
+Solution territory is the body of every day module and its helpers, its tests, the answers recorded in `data/examples/<year>/answers.toml`, solution dependencies, and every implementation under `comparisons/<year>/<day>/`. In solution territory, without an explicit request, agents do not:
 
 - write, change, reformat or restructure solution code (wrapping a solution into a callable function counts)
 - comment on a solution's correctness, approach, complexity, performance or style

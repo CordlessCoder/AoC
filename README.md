@@ -33,7 +33,7 @@ cargo test -p aoc-2025          # run the example tests
 
 Commands that take a day also take `--year`. Without it, the year comes from `AOC_YEAR`, then from `default_year` in [`aoc.toml`](aoc.toml), which also says how many puzzles each year has. Scaffolding the first day of a new year creates its package.
 
-Each day is a module with `part_one(&str)` and `part_two(&str)`. A year's `src/lib.rs` lists its days and which parts to benchmark, so part 1 can be measured while part 2 is still a stub. Examples go in `data/examples/<year>/`, with `<day>-<part>.txt` when a part has its own example. Inputs and puzzle text go in `data/inputs/` and `data/puzzles/`, which Git ignores.
+Each day is a module with `part_one(&str)` and `part_two(&str)`. A year's `src/lib.rs` lists its days and which parts to benchmark, so part 1 can be measured while part 2 is still a stub. Examples go in `data/examples/<year>/`, with `<day>-<part>.txt` when a part has its own example. Their answers go in `data/examples/<year>/answers.toml`, under `[dayNN]` as `part1 = "..."`. The day's tests and `cargo example` check each part against them. Inputs and puzzle text go in `data/inputs/` and `data/puzzles/`, which Git ignores.
 
 Downloading, reading and submitting need [aoc-cli](https://github.com/scarvalhojr/aoc-cli) (`cargo install aoc-cli`) and your session cookie in `~/.adventofcode.session`. The cookie expires after about a month. If downloads start failing with HTTP 400, copy a fresh `session` cookie from your browser into that file.
 

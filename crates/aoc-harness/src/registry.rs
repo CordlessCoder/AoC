@@ -201,6 +201,17 @@ macro_rules! define_year {
         pub fn example_part(day: u8, part: u8) -> String {
             $crate::registry::read_example($year, day, Some(part))
         }
+
+        /// Runs a part on its example and checks the answer recorded in
+        /// `data/examples/<year>/answers.toml`; see `aoc_harness::answers`.
+        #[track_caller]
+        pub fn check_example<T: ::std::fmt::Display>(
+            day: u8,
+            part: u8,
+            solve: impl Fn(&str) -> Option<T>,
+        ) {
+            $crate::answers::check_example($year, day, part, solve)
+        }
     };
 }
 

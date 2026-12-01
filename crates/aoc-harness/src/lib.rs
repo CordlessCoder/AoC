@@ -2,6 +2,7 @@
 //! the `aoc` binary in this package is the command-line front end behind the cargo aliases.
 
 pub mod adapter;
+pub mod answers;
 pub mod aoc_cli;
 pub mod bench;
 pub mod config;

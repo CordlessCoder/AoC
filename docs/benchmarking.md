@@ -88,7 +88,7 @@ An implementation takes part in solver mode through an adapter that speaks the b
 
 Programs without an adapter use `protocol = "legacy"`. They take part in process mode only, and `answer_regex` picks the answer out of their output. The default regex takes the first number followed by more output, which suits the programs from AoCopt that print their own timing after the answer.
 
-Answers are checked before anything is ranked. On an example the expected answer comes from the manifest. On a real input it comes from `data/answers/<year>/<day>-<part>.txt` if you keep one (Git ignores it), and otherwise from the manifest's reference implementation in the same run. A wrong answer, a failed build or a crashed run is reported as failed. A missing compiler or runtime is reported as unavailable. Neither is ranked. Every run keeps its raw samples, with the input digest, toolchain versions, flags and settings, in `data/results/compare/`. `--store` adds the summary to `reports/data/<year>/day<day>.json` and regenerates the reports.
+Answers are checked before anything is ranked. On an example the expected answer comes from `data/examples/<year>/answers.toml`. On a real input it comes from `data/answers/<year>/<day>-<part>.txt` if you keep one (Git ignores it), and otherwise from the manifest's reference implementation in the same run. A wrong answer, a failed build or a crashed run is reported as failed. A missing compiler or runtime is reported as unavailable. Neither is ranked. Every run keeps its raw samples, with the input digest, toolchain versions, flags and settings, in `data/results/compare/`. `--store` adds the summary to `reports/data/<year>/day<day>.json` and regenerates the reports.
 
 ## Reports
 
