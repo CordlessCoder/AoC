@@ -23,6 +23,10 @@ instructions_safe = "run --quiet --release -p aoc-harness -- instructions"
 
 # One portable instruction-set level for every build in this workspace, so wall-clock times and
 # instruction counts measure the same code. It comes after a user-level target-cpu=native and
-# overrides it: native can emit AVX-512, which valgrind cannot execute.
+# overrides it: native can emit AVX-512, which valgrind cannot execute. The musl target is the
+# one `cargo instructions` builds for.
 [target.x86_64-unknown-linux-gnu]
+rustflags = ["-C", "target-cpu=x86-64-v3"]
+
+[target.x86_64-unknown-linux-musl]
 rustflags = ["-C", "target-cpu=x86-64-v3"]
