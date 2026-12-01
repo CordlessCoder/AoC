@@ -114,7 +114,7 @@ enum Command {
         features: FeatureArgs,
         #[arg(long)]
         all: bool,
-        /// Store the results in reports/data.
+        /// Store the results in reports/data and regenerate the reports.
         #[arg(long)]
         store: bool,
         #[arg(long, value_enum, default_value_t)]
@@ -247,7 +247,11 @@ fn run(command: Command) -> Result<ExitCode> {
                 features: features.all(),
                 quiet: true,
             };
-            return dispatch::run_year(year, &build, &args);
+            let code = dispatch::run_year(year, &build, &args)?;
+            if store && code == ExitCode::SUCCESS {
+                return report::generate(false);
+            }
+            return Ok(code);
         }
         Command::Instructions(args) => return instructions::run(&config, args),
         Command::Compare(args) => return compare::run(&config, args),

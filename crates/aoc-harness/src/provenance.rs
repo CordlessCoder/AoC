@@ -10,7 +10,7 @@ use crate::paths;
 pub struct Provenance {
     /// Commit the measured source came from.
     pub revision: String,
-    /// The working tree had uncommitted changes to tracked or new files.
+    /// The working tree had uncommitted changes, ignoring reports and Markdown.
     pub dirty: bool,
     /// UTC date of the run, `YYYY-MM-DD`.
     pub date: String,
@@ -22,7 +22,16 @@ impl Provenance {
     pub fn collect() -> Self {
         let revision =
             git(&["rev-parse", "--short=12", "HEAD"]).unwrap_or_else(|| "unknown".into());
-        let dirty = git(&["status", "--porcelain"]).is_some_and(|status| !status.is_empty());
+        // Reports and snapshots are outputs, not measured source.
+        let dirty = git(&[
+            "status",
+            "--porcelain",
+            "--",
+            ".",
+            ":(exclude)reports",
+            ":(exclude)*.md",
+        ])
+        .is_some_and(|status| !status.is_empty());
         Self {
             revision,
             dirty,

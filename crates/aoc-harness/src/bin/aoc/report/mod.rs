@@ -436,7 +436,7 @@ fn write_walltime(out: &mut String, snapshot: &YearSnapshot, has_chart: bool) {
     out.push_str("## Time per solve\n\n");
     out.push_str(
         "Criterion's estimate of the time from the input string in memory to the answer, \
-         parsing included, with its 95% confidence interval in brackets. \
+         parsing included, with its 95% confidence interval in parentheses. \
          \"Not benchmarked\" means the part is not registered for benchmarking, \
          usually because it is unsolved.\n\n",
     );

@@ -31,7 +31,7 @@ pub struct Args {
     year: YearArg,
     #[command(flatten)]
     features: FeatureArgs,
-    /// Store the counts in reports/data.
+    /// Store the counts in reports/data and regenerate the reports.
     #[arg(long)]
     store: bool,
     #[arg(long, value_enum, default_value_t)]
@@ -90,7 +90,7 @@ pub fn run(config: &Config, args: Args) -> Result<ExitCode> {
         "\nStored {stored} instruction counts in {}.",
         paths::show(&aoc_harness::snapshot::year_path(year))
     );
-    Ok(ExitCode::SUCCESS)
+    crate::report::generate(false)
 }
 
 /// Reads the summaries Gungraun wrote since `since` into the year's snapshot.
