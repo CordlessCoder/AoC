@@ -77,19 +77,3 @@ pub fn part_two(input: &str) -> Option<u64> {
     // // Some(area)
     todo!()
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn test_part_one() {
-        crate::check_example(9, 1, part_one);
-    }
-
-    #[test]
-    #[ignore]
-    fn test_part_two() {
-        crate::check_example(9, 2, part_two);
-    }
-}

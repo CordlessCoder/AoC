@@ -10,13 +10,3 @@ pub fn part_one(input: &str) -> Option<usize> {
 pub fn part_two(_input: &str) -> Option<u32> {
     None
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn test_part_one() {
-        crate::check_example(6, 1, part_one);
-    }
-}

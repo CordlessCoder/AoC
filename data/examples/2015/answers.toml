@@ -7,5 +7,7 @@ part1 = "101"
 part2 = "48"
 
 [day07]
+# The puzzle's example circuit has no wire `a`, so 07.txt adds `3 -> b` and
+# `b LSHIFT 2 -> a` to it.
 part1 = "12"
 part2 = "48"

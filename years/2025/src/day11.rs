@@ -147,18 +147,3 @@ pub fn part_two(input: &str) -> Option<usize> {
     }
     Some(count_paths_to_out(&data, &mut count_cache, SVR).complete)
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn test_part_one() {
-        crate::check_example(11, 1, part_one);
-    }
-
-    #[test]
-    fn test_part_two() {
-        crate::check_example(11, 2, part_two);
-    }
-}

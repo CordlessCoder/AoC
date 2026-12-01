@@ -46,18 +46,3 @@ pub fn part_two(input: &str) -> Option<usize> {
     let (ranges, _) = parse_input(input);
     Some(ranges.iter().map(|r| r.clone().count()).sum())
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn test_part_one() {
-        crate::check_example(5, 1, part_one);
-    }
-
-    #[test]
-    fn test_part_two() {
-        crate::check_example(5, 2, part_two);
-    }
-}
