@@ -78,11 +78,9 @@ cargo compare 1 --year 2023 --input example     # check the plumbing on the publ
 
 The two modes measure different things, and their results are reported separately.
 
-Solver mode
-: Each program times its own solve, from the input in memory to the answer. It warms up, picks a batch size that fills about 10 ms, and times 50 batches with a monotonic clock. Every iteration solves anew, behind the language's optimisation barrier (`black_box` in Rust, an empty `asm` with a memory clobber in C). The report gives the median per-solve time and the interquartile range of the batches.
+- **Solver mode.** Each program times its own solve, from the input in memory to the answer. It warms up, picks a batch size that fills about 10 ms, and times 50 batches with a monotonic clock. Every iteration solves anew, behind the language's optimisation barrier (`black_box` in Rust, an empty `asm` with a memory clobber in C). The report gives the median per-solve time and the interquartile range of the batches.
 
-Process mode
-: The harness times whole launches of the built program: start-up, reading stdin, solving, printing and exit. It runs 3 untimed launches, then 30 timed ones, each with the same input file and the same pipes. Interpreter and JIT start-up count, and so does the first, unwarmed solve.
+- **Process mode.** The harness times whole launches of the built program: start-up, reading stdin, solving, printing and exit. It runs 3 untimed launches, then 30 timed ones, each with the same input file and the same pipes. Interpreter and JIT start-up count, and so does the first, unwarmed solve.
 
 An implementation takes part in solver mode through an adapter that speaks the batch protocol described in `crates/aoc-harness/src/adapter.rs`. Rust adapters come free with the year binary (`aoc-2023 adapter 2023/day01/part1`). C and Python have small libraries in `comparisons/adapters/`; see `comparisons/2023/01/c/adapter.c` and `comparisons/2023/01/python/adapter_part1.py` for how thin an adapter can be. The protocol reports the input length and CRC-32 the program read, and the harness rejects any implementation that saw different bytes. In process mode it checks this with one short protocol exchange before timing; a legacy program cannot report what it read.
 
