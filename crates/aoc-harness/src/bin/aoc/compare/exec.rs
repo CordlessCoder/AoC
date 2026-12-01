@@ -76,7 +76,7 @@ pub fn measure(
     let _entered = span.enter();
     let result = build(imp, builds).and_then(|()| match mode {
         Mode::Solver => solver(imp, input_path, crc, len, settings, process.timeout),
-        Mode::Process => whole_process(imp, input_path, process),
+        Mode::Process => whole_process(imp, input_path, crc, len, process),
     });
     result.unwrap_or_else(|failure| {
         warn!("{}: {}: {}", imp.id, failure.reason, failure.detail);
@@ -245,8 +245,20 @@ fn solver(
 fn whole_process(
     imp: &Impl,
     input_path: &Path,
+    crc: u32,
+    len: usize,
     settings: &ProcessSettings,
 ) -> Result<Outcome, Failure> {
+    // One short protocol exchange confirms an adapter reads the bytes sent. Legacy programs
+    // cannot report what they read.
+    if imp.protocol == Protocol::Batch {
+        let check = Settings {
+            warmup_ms: 0,
+            sample_ms: 1,
+            samples: 1,
+        };
+        solver(imp, input_path, crc, len, &check, settings.timeout)?;
+    }
     let span = info_span!("launches", id = %imp.id);
     span.pb_set_length(u64::from(settings.warmup_runs + settings.runs));
     span.pb_set_message(&format!("launching {}", imp.id));
