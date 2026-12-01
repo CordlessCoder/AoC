@@ -8,7 +8,7 @@
 //!
 //! A value is a string or an integer and is compared with the part's formatted answer. Each part
 //! is checked against the example it runs on (`<day>-<part>.txt` when that exists, else
-//! `<day>.txt`). A part with no entry has no recorded answer.
+//! `<day>.txt`). A part with no entry has no recorded answer and is not checked.
 
 use std::collections::BTreeMap;
 use std::fmt::Display;
@@ -73,32 +73,29 @@ impl ExampleAnswers {
     }
 }
 
-/// Runs `solve` on the example for one part and checks it against the recorded answer. With no
-/// recorded answer the part must return `None`, so a stub passes and a new answer gets recorded
-/// rather than ignored. Used by the day modules' tests through the year's `check_example`.
+/// Runs `solve` on the example for one part and checks it against the recorded answer. A part
+/// with no recorded answer is not run. The tests that `define_year!` generates for each
+/// registered case call this, and custom tests can call it through the year's `check_example`.
 #[track_caller]
 pub fn check_example<T: Display>(year: u16, day: u8, part: u8, solve: impl Fn(&str) -> Option<T>) {
     let year = Year::new(year).expect("registry year");
     let day = Day::new(day).expect("example day between 1 and 25");
     let part = Part::new(part).expect("example part 1 or 2");
+    let answers = ExampleAnswers::load(year).unwrap_or_else(|error| panic!("{error:#}"));
+    let Some(want) = answers.get(day, part) else {
+        return;
+    };
     let input = paths::read(year, day, Some(part), InputKind::Example)
         .unwrap_or_else(|error| panic!("{error}"));
-    let answers = ExampleAnswers::load(year).unwrap_or_else(|error| panic!("{error:#}"));
-    let got = solve(&input).map(|answer| answer.to_string());
     let file = paths::show(&path(year));
-    match (answers.get(day, part), got) {
-        (Some(want), Some(got)) => assert!(
+    match solve(&input).map(|answer| answer.to_string()) {
+        Some(got) => assert!(
             got == want,
             "{year} day {day} part {part} answered {got:?} on its example; {file} records {want:?}"
         ),
-        (Some(_), None) => panic!(
+        None => panic!(
             "{year} day {day} part {part} returned no answer, but {file} records one for its example"
         ),
-        (None, Some(got)) => panic!(
-            "{year} day {day} part {part} answered {got:?} on its example, which {file} does not \
-             record. Add `part{part} = \"...\"` under [day{day}] once you have checked it."
-        ),
-        (None, None) => {}
     }
 }
 

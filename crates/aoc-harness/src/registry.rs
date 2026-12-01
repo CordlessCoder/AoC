@@ -21,7 +21,8 @@
 //! ```
 //!
 //! Every listed day is solved by `solve` and `all`, which call its `part_one` and `part_two`.
-//! The bracketed cases are what gets benchmarked: `cargo time`, the Criterion `walltime` target
+//! Each bracketed case also gets a test, `examples::dayNN_<case>`, that checks it on its example
+//! against `data/examples/<year>/answers.toml`. The bracketed cases are what gets benchmarked: `cargo time`, the Criterion `walltime` target
 //! and the Gungraun `instructions` target all read them, so part 1 can be benchmarked while part
 //! 2 is still a stub. A case is `name(kind) = function`, where the function path is relative to
 //! the day module and `kind` is the part it answers (`1` or `2`), `parse` for parsing alone, or
@@ -180,6 +181,17 @@ macro_rules! define_year {
             }
         ),*];
 
+        /// One test per registered part case, e.g. `examples::day01_part1`, checking it on its
+        /// example against `data/examples/<year>/answers.toml`.
+        #[cfg(test)]
+        mod examples {
+            $($(
+                $crate::__example_test!(
+                    $year, $day, $module, $case, $kind, [$(#[$attr])*], $krate::$module::$($func)::+
+                );
+            )*)*
+        }
+
         pub static DEFINITION: $crate::registry::YearDef = $crate::registry::YearDef {
             year: $year,
             package: env!("CARGO_PKG_NAME"),
@@ -211,6 +223,28 @@ macro_rules! define_year {
             solve: impl Fn(&str) -> Option<T>,
         ) {
             $crate::answers::check_example($year, day, part, solve)
+        }
+    };
+}
+
+#[doc(hidden)]
+#[macro_export]
+macro_rules! __example_test {
+    ($year:literal, $day:literal, $module:ident, $case:ident, 1, [$($attr:tt)*], $($func:tt)+) => {
+        $crate::__example_test!(@emit $year, $day, $module, $case, 1, [$($attr)*], $($func)+);
+    };
+    ($year:literal, $day:literal, $module:ident, $case:ident, 2, [$($attr:tt)*], $($func:tt)+) => {
+        $crate::__example_test!(@emit $year, $day, $module, $case, 2, [$($attr)*], $($func)+);
+    };
+    // Parse and shared cases answer no part.
+    ($year:literal, $day:literal, $module:ident, $case:ident, $kind:ident, [$($attr:tt)*], $($func:tt)+) => {};
+    (@emit $year:literal, $day:literal, $module:ident, $case:ident, $part:literal, [$($attr:tt)*], $($func:tt)+) => {
+        $crate::__pastey::paste! {
+            $($attr)*
+            #[test]
+            fn [<$module _ $case>]() {
+                $crate::answers::check_example($year, $day, $part, $($func)+);
+            }
         }
     };
 }

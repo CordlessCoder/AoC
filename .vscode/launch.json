@@ -1,6 +1,7 @@
 {
     // Debug configurations for CodeLLDB. Open a day's module (e.g. years/2025/src/day02.rs) and
-    // run one; the year is asked for.
+    // run one; the year is asked for. The test filter is the file name, which matches the day's
+    // generated example tests (examples::day02_part1) and any tests in the module.
     "version": "0.2.0",
     "configurations": [
         {
@@ -11,7 +12,7 @@
                 "args": ["test", "--no-run", "--lib", "--package=aoc-${input:year}"],
                 "filter": { "name": "aoc_${input:year}", "kind": "lib" }
             },
-            "args": ["${fileBasenameNoExtension}::"],
+            "args": ["${fileBasenameNoExtension}"],
             "cwd": "${workspaceFolder}"
         },
         {
