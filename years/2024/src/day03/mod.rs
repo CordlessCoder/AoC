@@ -17,11 +17,11 @@ mod tests {
 
     #[test]
     fn test_part_one() {
-        assert_eq!(part_one(&crate::example_part(3, 1)), Some(161));
+        crate::check_example(3, 1, part_one);
     }
 
     #[test]
     fn test_part_two() {
-        assert_eq!(part_two(&crate::example_part(3, 2)), Some(48));
+        crate::check_example(3, 2, part_two);
     }
 }

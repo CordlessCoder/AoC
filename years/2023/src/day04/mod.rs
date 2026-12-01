@@ -17,6 +17,6 @@ mod tests {
 
     #[test]
     fn test_part_one() {
-        assert_eq!(part_one(&crate::example(4)), Some(13));
+        crate::check_example(4, 1, part_one);
     }
 }

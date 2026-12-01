@@ -19,11 +19,11 @@ mod tests {
     // `3 -> b` and `b LSHIFT 2 -> a` to it.
     #[test]
     fn test_part_one() {
-        assert_eq!(part_one(&crate::example(7)), Some(12));
+        crate::check_example(7, 1, part_one);
     }
 
     #[test]
     fn test_part_two() {
-        assert_eq!(part_two(&crate::example(7)), Some(48));
+        crate::check_example(7, 2, part_two);
     }
 }

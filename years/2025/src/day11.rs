@@ -154,13 +154,11 @@ mod tests {
 
     #[test]
     fn test_part_one() {
-        let result = part_one(&crate::example_part(11, 1));
-        assert_eq!(result, Some(5));
+        crate::check_example(11, 1, part_one);
     }
 
     #[test]
     fn test_part_two() {
-        let result = part_two(&crate::example_part(11, 2));
-        assert_eq!(result, Some(2));
+        crate::check_example(11, 2, part_two);
     }
 }

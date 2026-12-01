@@ -27,21 +27,21 @@ mod tests {
 
     #[test]
     fn test_part_one() {
-        assert_eq!(part_one(&crate::example(5)), Some(143));
+        crate::check_example(5, 1, part_one);
     }
 
     #[test]
     fn test_part_two() {
-        assert_eq!(part_two(&crate::example(5)), Some(123));
+        crate::check_example(5, 2, part_two);
     }
 
     #[test]
     fn test_part_one_striped_monkey() {
-        assert_eq!(part_one_striped_monkey(&crate::example(5)), Some(143));
+        crate::check_example(5, 1, part_one_striped_monkey);
     }
 
     #[test]
     fn test_part_two_striped_monkey() {
-        assert_eq!(part_two_striped_monkey(&crate::example(5)), Some(123));
+        crate::check_example(5, 2, part_two_striped_monkey);
     }
 }

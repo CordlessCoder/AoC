@@ -53,13 +53,11 @@ mod tests {
 
     #[test]
     fn test_part_one() {
-        let result = part_one(&crate::example(5));
-        assert_eq!(result, Some(3));
+        crate::check_example(5, 1, part_one);
     }
 
     #[test]
     fn test_part_two() {
-        let result = part_two(&crate::example(5));
-        assert_eq!(result, Some(14));
+        crate::check_example(5, 2, part_two);
     }
 }

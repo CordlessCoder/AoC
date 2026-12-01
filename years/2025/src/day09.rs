@@ -84,14 +84,12 @@ mod tests {
 
     #[test]
     fn test_part_one() {
-        let result = part_one(&crate::example(9));
-        assert_eq!(result, Some(50));
+        crate::check_example(9, 1, part_one);
     }
 
     #[test]
     #[ignore]
     fn test_part_two() {
-        let result = part_two(&crate::example(9));
-        assert_eq!(result, Some(24));
+        crate::check_example(9, 2, part_two);
     }
 }
