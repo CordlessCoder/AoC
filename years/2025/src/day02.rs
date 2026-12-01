@@ -1,6 +1,5 @@
 use std::collections::BTreeSet;
 
-
 #[cfg(not(feature = "unsafe_optimizations"))]
 fn input_iter(input: &str) -> impl Iterator<Item = (u64, u64)> {
     input.trim().split(',').map(|range| {

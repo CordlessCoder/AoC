@@ -1,4 +1,3 @@
-
 type Bank = [u8; 100];
 
 #[cfg(feature = "unsafe_optimizations")]
@@ -15,11 +14,11 @@ fn input_iter(input: &str) -> impl Iterator<Item = Bank> {
         let as_bank: &Bank = unsafe { bytes.try_into().unwrap_unchecked() };
         let mut bank = *as_bank;
         // Encourage vectorization with chunked subtraction
-        let mut chunks = bank.chunks_exact_mut(32);
-        chunks.by_ref().for_each(|c| {
+        let (chunks, remainder) = bank.as_chunks_mut::<32>();
+        chunks.iter_mut().for_each(|c| {
             c.iter_mut().for_each(|c| *c -= b'0');
         });
-        chunks.into_remainder().iter_mut().for_each(|c| *c -= b'0');
+        remainder.iter_mut().for_each(|c| *c -= b'0');
         bank
     })
 }
@@ -41,9 +40,9 @@ fn find_max_idx(data: &[u8]) -> Option<(usize, u8)> {
     }
     let mut max = 0;
     let mut max_idx = 0;
-    let mut chunks = data.chunks_exact(WIDTH);
+    let (chunks, remainder) = data.as_chunks::<WIDTH>();
     let remainder_offset = chunks.len() * WIDTH;
-    for (chunk_idx, chunk) in chunks.by_ref().enumerate() {
+    for (chunk_idx, chunk) in chunks.iter().enumerate() {
         let offset = chunk_idx * WIDTH;
         chunk.iter().enumerate().for_each(|(idx, value)| {
             if *value > max {
@@ -52,16 +51,12 @@ fn find_max_idx(data: &[u8]) -> Option<(usize, u8)> {
             }
         });
     }
-    chunks
-        .remainder()
-        .iter()
-        .enumerate()
-        .for_each(|(idx, value)| {
-            if *value > max {
-                max_idx = remainder_offset.wrapping_add(idx);
-                max = *value;
-            }
-        });
+    remainder.iter().enumerate().for_each(|(idx, value)| {
+        if *value > max {
+            max_idx = remainder_offset.wrapping_add(idx);
+            max = *value;
+        }
+    });
     Some((max_idx, max))
 }
 

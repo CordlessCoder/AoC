@@ -1,4 +1,3 @@
-
 enum Operation {
     Mul,
     Add,
@@ -99,7 +98,7 @@ pub fn part_two(input: &str) -> Option<u64> {
 
 #[cfg(test)]
 mod tests {
-    use super::*;
+    // use super::*;
 
     // #[test]
     // fn test_part_one() {

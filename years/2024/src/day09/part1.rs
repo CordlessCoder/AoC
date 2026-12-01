@@ -7,7 +7,7 @@ pub fn solution(input: &str) -> u64 {
         .enumerate()
         .flat_map(|(i, count)| {
             let block = (i % 2 == 0).then_some(i as u64 / 2);
-            std::iter::repeat(block).take(count as usize)
+            std::iter::repeat_n(block, count as usize)
         });
     let compacted = std::iter::from_fn(|| match blocks.next()? {
         Some(block) => Some(block),

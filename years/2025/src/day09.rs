@@ -5,7 +5,6 @@ use quadtree_rs::{
     point::Point,
 };
 
-
 #[derive(Debug, PartialEq, Eq, PartialOrd, Ord, Clone, Copy)]
 struct Pos {
     pub x: u32,
@@ -13,6 +12,7 @@ struct Pos {
 }
 
 impl Pos {
+    #[expect(dead_code, reason = "for the unfinished part two")]
     pub fn new(x: u32, y: u32) -> Self {
         Self { x, y }
     }
@@ -20,10 +20,12 @@ impl Pos {
         let Self { x, y } = self;
         (other.x.abs_diff(x) + 1) as u64 * (other.y.abs_diff(y) + 1) as u64
     }
+    #[expect(dead_code, reason = "for the unfinished part two")]
     pub fn as_point(self) -> Point<u32> {
         let Self { x, y } = self;
         Point { x, y }
     }
+    #[expect(dead_code, reason = "for the unfinished part two")]
     pub fn into_area(self, to: Self) -> Area<u32> {
         let from = self;
         let top_left = Point {
@@ -65,7 +67,7 @@ pub fn part_two(input: &str) -> Option<u64> {
     // // positions.sort_unstable();
     let max_x = positions.iter().map(|pos| pos.x).max().unwrap() as usize;
     let max_y = positions.iter().map(|pos| pos.y).max().unwrap() as usize;
-    let mut buf = bitvec!(0; max_x * max_y);
+    let _buf = bitvec!(0; max_x * max_y);
     // let mut heap = BinaryHeap::new_by_key(|(a, b): &(Pos, Pos)| a.area_to(*b));
     // heap.extend(positions.iter().copied().tuple_combinations::<(Pos, Pos)>());
     // for (a, b) in heap.into_iter_sorted() {

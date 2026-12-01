@@ -2,7 +2,6 @@ use std::{cell::Cell, collections::BTreeMap, rc::Rc};
 
 use binary_heap_plus::BinaryHeap;
 
-
 #[derive(Debug, Clone, Copy)]
 struct Pos {
     pub x: u64,
@@ -126,13 +125,10 @@ impl UnionFind {
 
 pub fn part_two(input: &str) -> Option<u64> {
     let positions: Vec<Pos> = input_iter(input).collect();
-    let sort_key = |&(a, b): &(usize, usize)| {
-        u64::MAX - positions[a].distance_squared(positions[b])
-    };
+    let sort_key =
+        |&(a, b): &(usize, usize)| u64::MAX - positions[a].distance_squared(positions[b]);
     let mut connections = BinaryHeap::new_by_key(sort_key);
-    for connection in
-        (1..positions.len()).flat_map(|max| (0..max).map(move |min| (min, max)))
-    {
+    for connection in (1..positions.len()).flat_map(|max| (0..max).map(move |min| (min, max))) {
         connections.push(connection);
     }
     let mut sets = UnionFind::new(positions.len());

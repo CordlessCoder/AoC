@@ -1,6 +1,5 @@
 use ndarray::Array2;
 
-
 fn input_iter(input: &str) -> impl Iterator<Item = impl ExactSizeIterator<Item = bool>> {
     input
         .split('\n')

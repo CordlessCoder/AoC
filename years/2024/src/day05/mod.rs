@@ -1,8 +1,8 @@
 //! 2024 day 5, from AoCopt.
 
 mod part1;
-mod part2;
 mod part1_striped_monkey;
+mod part2;
 mod part2_striped_monkey;
 
 pub fn part_one(input: &str) -> Option<u32> {

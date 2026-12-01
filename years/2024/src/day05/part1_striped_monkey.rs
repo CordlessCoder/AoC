@@ -9,10 +9,10 @@ pub fn solution(input: &str) -> usize {
                 let first = update.iter().position(|e| *e == rule.0);
                 let second = update.iter().position(|e| *e == rule.1);
 
-                if let (Some(first), Some(second)) = (first, second) {
-                    if first > second {
-                        return None;
-                    }
+                if let (Some(first), Some(second)) = (first, second)
+                    && first > second
+                {
+                    return None;
                 }
             }
             Some(update[update.len() / 2])

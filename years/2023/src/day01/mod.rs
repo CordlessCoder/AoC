@@ -1,13 +1,13 @@
 //! 2023 day 1, from AoCopt.
 
-mod naive;
-mod onepass;
+mod iterative;
 #[cfg(all(target_arch = "x86_64", target_feature = "avx2"))]
 mod manual_simd;
+mod naive;
+mod onepass;
 #[cfg(feature = "nightly")]
 mod stdsimd;
 mod with_regex;
-mod iterative;
 
 pub fn part_one(input: &str) -> Option<u32> {
     Some(naive::solution(input))
@@ -53,24 +53,36 @@ mod tests {
 
     #[test]
     fn test_part_one_onepass() {
-        assert_eq!(part_one_onepass(&crate::example_part(1, 1)).map(u64::from), Some(142));
+        assert_eq!(
+            part_one_onepass(&crate::example_part(1, 1)).map(u64::from),
+            Some(142)
+        );
     }
 
     #[cfg(all(target_arch = "x86_64", target_feature = "avx2"))]
     #[test]
     fn test_part_one_manual_simd() {
-        assert_eq!(part_one_manual_simd(&crate::example_part(1, 1)).map(u64::from), Some(142));
+        assert_eq!(
+            part_one_manual_simd(&crate::example_part(1, 1)).map(u64::from),
+            Some(142)
+        );
     }
 
     #[cfg(feature = "nightly")]
     #[test]
     fn test_part_one_stdsimd() {
-        assert_eq!(part_one_stdsimd(&crate::example_part(1, 1)).map(u64::from), Some(142));
+        assert_eq!(
+            part_one_stdsimd(&crate::example_part(1, 1)).map(u64::from),
+            Some(142)
+        );
     }
 
     #[test]
     fn test_part_one_regex() {
-        assert_eq!(part_one_regex(&crate::example_part(1, 1)).map(u64::from), Some(142));
+        assert_eq!(
+            part_one_regex(&crate::example_part(1, 1)).map(u64::from),
+            Some(142)
+        );
     }
 
     #[test]

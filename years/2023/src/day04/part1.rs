@@ -1,4 +1,4 @@
-use winnow::{ascii, combinator as combo, ModalResult, Parser};
+use winnow::{ModalResult, Parser, ascii, combinator as combo};
 
 fn parse_number(input: &mut &str) -> ModalResult<u32> {
     combo::preceded(ascii::multispace0, ascii::dec_uint).parse_next(input)

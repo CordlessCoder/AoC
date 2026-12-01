@@ -1,6 +1,5 @@
 use rangemap::RangeInclusiveSet;
 
-
 #[cfg(not(feature = "unsafe_optimizations"))]
 fn parse_input(input: &str) -> (RangeInclusiveSet<u64>, impl Iterator<Item = u64>) {
     let mut lines = input.lines();

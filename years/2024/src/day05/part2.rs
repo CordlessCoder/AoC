@@ -3,7 +3,7 @@ use std::{
     collections::{HashMap, HashSet},
 };
 
-use winnow::{ascii, combinator, error as werror, Parser};
+use winnow::{Parser, ascii, combinator, error as werror};
 
 pub fn solution(mut input: &str) -> u32 {
     let int = ascii::dec_uint::<_, u32, werror::InputError<_>>;

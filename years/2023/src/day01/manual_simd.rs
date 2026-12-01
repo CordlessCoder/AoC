@@ -46,10 +46,8 @@ pub fn solution(text: &str) -> u32 {
         let zero = _mm256_setzero_si256();
 
         let bytes = text.as_bytes();
-        let mut chunks_iter = bytes.chunks_exact(32);
-        let mut chunks = chunks_iter
-            .by_ref()
-            .map(|chunk| <&[u8] as TryInto<[u8; 32]>>::try_into(chunk).unwrap_unchecked());
+        let (chunks, remainder) = bytes.as_chunks::<32>();
+        let mut chunks = chunks.iter().copied();
 
         // Digits carried over from the end of the previous chunk, Some(last)
         let mut state = None;
@@ -145,7 +143,7 @@ pub fn solution(text: &str) -> u32 {
         total_first += horizontal_sum(sum_first) as u32;
         total_last += horizontal_sum(sum_last) as u32;
         let last = state.take();
-        let rem = chunks_iter.remainder();
+        let rem = remainder;
         let (first, last) = solve_iter(rem, last);
         total_first += first;
         total_last += last;

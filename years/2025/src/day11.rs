@@ -3,7 +3,6 @@ use std::{
     ops::{Add, AddAssign},
 };
 
-
 #[derive(Clone, Copy, Debug, Hash, PartialEq, Eq, PartialOrd, Ord)]
 pub struct Device(pub [u8; 3]);
 
@@ -148,7 +147,6 @@ pub fn part_two(input: &str) -> Option<usize> {
     }
     Some(count_paths_to_out(&data, &mut count_cache, SVR).complete)
 }
-
 
 #[cfg(test)]
 mod tests {

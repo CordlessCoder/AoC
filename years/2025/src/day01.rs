@@ -1,6 +1,5 @@
 use std::cmp::Ordering;
 
-
 type Int = i32;
 
 #[cfg(feature = "unsafe_optimizations")]

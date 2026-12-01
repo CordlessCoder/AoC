@@ -18,4 +18,3 @@ fn parse_line(line: &String) -> u64 {
 
     (values[0] * 10) + values[values.len() - 1]
 }
-

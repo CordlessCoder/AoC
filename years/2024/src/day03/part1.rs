@@ -1,4 +1,4 @@
-use winnow::{ascii, combinator, error::InputError, token, Parser};
+use winnow::{Parser, ascii, combinator, error::InputError, token};
 
 pub fn solution(mut input: &str) -> u32 {
     let int = ascii::dec_uint::<_, u32, InputError<_>>;
