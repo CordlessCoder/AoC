@@ -25,6 +25,7 @@ cargo today                     # scaffold today's puzzle, download it and show 
 cargo scaffold 2 --year 2025    # add a day module and wire it into the year's package
 cargo download 2 --year 2025    # fetch the input and puzzle text
 cargo solve 2 --year 2025       # run both parts on your input; add --release for an optimised build
+cargo example 2 --year 2025     # run both parts on the day's example
 cargo solve 2 --submit 1        # and submit part 1
 cargo all --year 2025           # run every day of a year
 cargo test -p aoc-2025          # run the example tests

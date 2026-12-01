@@ -11,6 +11,7 @@ read = "run --quiet --release -p aoc-harness -- read"
 # feature applies to release builds only, so debug runs keep the checked code paths.
 solve = "run --quiet --release -p aoc-harness -- solve --release-features unsafe_optimizations"
 solve_safe = "run --quiet --release -p aoc-harness -- solve"
+example = "run --quiet --release -p aoc-harness -- solve --input example --release-features unsafe_optimizations"
 all = "run --quiet --release -p aoc-harness -- all --release-features unsafe_optimizations"
 all_safe = "run --quiet --release -p aoc-harness -- all"
 
