@@ -3,6 +3,7 @@
 
 mod dispatch;
 mod instructions;
+mod report;
 mod scaffold;
 
 use std::process::ExitCode;
@@ -120,6 +121,12 @@ enum Command {
     },
     /// Count instructions with Gungraun (Callgrind).
     Instructions(instructions::Args),
+    /// Regenerate reports from the snapshots in reports/data.
+    Report {
+        /// Fail if a generated file is out of date instead of writing it.
+        #[arg(long)]
+        check: bool,
+    },
 }
 
 fn main() -> ExitCode {
@@ -240,6 +247,7 @@ fn run(command: Command) -> Result<ExitCode> {
             return dispatch::run_year(year, &build, &args);
         }
         Command::Instructions(args) => return instructions::run(&config, args),
+        Command::Report { check } => return report::generate(check),
     }
     Ok(ExitCode::SUCCESS)
 }

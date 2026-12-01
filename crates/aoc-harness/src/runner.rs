@@ -20,7 +20,12 @@ pub const ANSI_BOLD: &str = "\x1b[1m";
 pub const ANSI_RESET: &str = "\x1b[0m";
 
 /// Profile and flags of measurement builds, as recorded in snapshots.
-pub const BENCH_PROFILE: &str = "bench profile (release, lto = true, debug info)";
+pub fn bench_profile() -> String {
+    format!(
+        "bench profile (release, lto, debug info), target-cpu {}",
+        provenance::cpu_level()
+    )
+}
 
 #[derive(Parser)]
 #[command(about = "Runs one year's Advent of Code solutions")]
@@ -214,7 +219,7 @@ fn time(def: &YearDef, days: &[Day], all: bool, store: bool, kind: InputKind) ->
     let run = RunInfo {
         provenance: Provenance::collect(),
         toolchain: provenance::rustc(),
-        profile: BENCH_PROFILE.into(),
+        profile: bench_profile(),
         features: def.features.into(),
         input: kind.as_str().into(),
     };

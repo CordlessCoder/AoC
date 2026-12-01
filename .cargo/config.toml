@@ -20,6 +20,9 @@ time_safe = "run --quiet --release -p aoc-harness -- time"
 instructions = "run --quiet --release -p aoc-harness -- instructions -F unsafe_optimizations"
 instructions_safe = "run --quiet --release -p aoc-harness -- instructions"
 
+# `cargo report` is a built-in cargo command, so this alias has a different name.
+reports = "run --quiet --release -p aoc-harness -- report"
+
 
 # One portable instruction-set level for every build in this workspace, so wall-clock times and
 # instruction counts measure the same code. It comes after a user-level target-cpu=native and

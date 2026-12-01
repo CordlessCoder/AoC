@@ -70,8 +70,8 @@ pub fn run(config: &Config, args: Args) -> Result<ExitCode> {
         provenance: Provenance::collect(),
         toolchain: provenance::rustc(),
         profile: format!(
-            "{}, target {TARGET} (static)",
-            aoc_harness::runner::BENCH_PROFILE
+            "{}, {TARGET} (static)",
+            aoc_harness::runner::bench_profile()
         ),
         features: String::new(),
         input: args.input.as_str().into(),

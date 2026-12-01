@@ -79,3 +79,23 @@ pub fn rustc() -> String {
     let rustc = std::env::var("RUSTC").unwrap_or_else(|_| "rustc".into());
     version_line(&[rustc, "--version".into()]).unwrap_or_else(|| "rustc (unknown version)".into())
 }
+
+/// The x86-64 microarchitecture level this crate was compiled for. Every package in the
+/// workspace shares the target flags, so this holds for the measured code too.
+pub fn cpu_level() -> &'static str {
+    if cfg!(not(target_arch = "x86_64")) {
+        std::env::consts::ARCH
+    } else if cfg!(target_feature = "avx512f") {
+        "x86-64-v4"
+    } else if cfg!(all(
+        target_feature = "avx2",
+        target_feature = "bmi2",
+        target_feature = "fma"
+    )) {
+        "x86-64-v3"
+    } else if cfg!(all(target_feature = "sse4.2", target_feature = "popcnt")) {
+        "x86-64-v2"
+    } else {
+        "x86-64"
+    }
+}
