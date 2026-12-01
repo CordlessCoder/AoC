@@ -1,0 +1,496 @@
+{
+  "schema": 1,
+  "year": 2024,
+  "days": [
+    {
+      "day": 1,
+      "module": "day01",
+      "source": "years/2024/src/day01.rs",
+      "cases": [
+        {
+          "name": "part1",
+          "part": 1,
+          "scope": "part",
+          "walltime": null,
+          "instructions": {
+            "instructions": 989945,
+            "estimated_cycles": 1296553,
+            "run": {
+              "revision": "9cfa6aa6bfa4",
+              "dirty": false,
+              "date": "2026-12-01",
+              "machine": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+              "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+              "profile": "bench profile (release, lto, debug info), target-cpu x86-64-v3, x86_64-unknown-linux-musl (static)",
+              "features": "unsafe_optimizations",
+              "input": "real"
+            }
+          }
+        },
+        {
+          "name": "part2",
+          "part": 2,
+          "scope": "part",
+          "walltime": null,
+          "instructions": {
+            "instructions": 1083093,
+            "estimated_cycles": 1378441,
+            "run": {
+              "revision": "9cfa6aa6bfa4",
+              "dirty": false,
+              "date": "2026-12-01",
+              "machine": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+              "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+              "profile": "bench profile (release, lto, debug info), target-cpu x86-64-v3, x86_64-unknown-linux-musl (static)",
+              "features": "unsafe_optimizations",
+              "input": "real"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "module": "day02",
+      "source": "years/2024/src/day02.rs",
+      "cases": [
+        {
+          "name": "part1",
+          "part": 1,
+          "scope": "part",
+          "walltime": null,
+          "instructions": {
+            "instructions": 1680186,
+            "estimated_cycles": 2100654,
+            "run": {
+              "revision": "9cfa6aa6bfa4",
+              "dirty": false,
+              "date": "2026-12-01",
+              "machine": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+              "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+              "profile": "bench profile (release, lto, debug info), target-cpu x86-64-v3, x86_64-unknown-linux-musl (static)",
+              "features": "unsafe_optimizations",
+              "input": "real"
+            }
+          }
+        },
+        {
+          "name": "part2",
+          "part": 2,
+          "scope": "part",
+          "walltime": null,
+          "instructions": {
+            "instructions": 1703864,
+            "estimated_cycles": 2124759,
+            "run": {
+              "revision": "9cfa6aa6bfa4",
+              "dirty": false,
+              "date": "2026-12-01",
+              "machine": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+              "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+              "profile": "bench profile (release, lto, debug info), target-cpu x86-64-v3, x86_64-unknown-linux-musl (static)",
+              "features": "unsafe_optimizations",
+              "input": "real"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "module": "day03",
+      "source": "years/2024/src/day03.rs",
+      "cases": [
+        {
+          "name": "part1",
+          "part": 1,
+          "scope": "part",
+          "walltime": null,
+          "instructions": {
+            "instructions": 470885,
+            "estimated_cycles": 600384,
+            "run": {
+              "revision": "9cfa6aa6bfa4",
+              "dirty": false,
+              "date": "2026-12-01",
+              "machine": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+              "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+              "profile": "bench profile (release, lto, debug info), target-cpu x86-64-v3, x86_64-unknown-linux-musl (static)",
+              "features": "unsafe_optimizations",
+              "input": "real"
+            }
+          }
+        },
+        {
+          "name": "part2",
+          "part": 2,
+          "scope": "part",
+          "walltime": null,
+          "instructions": {
+            "instructions": 386265,
+            "estimated_cycles": 497488,
+            "run": {
+              "revision": "9cfa6aa6bfa4",
+              "dirty": false,
+              "date": "2026-12-01",
+              "machine": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+              "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+              "profile": "bench profile (release, lto, debug info), target-cpu x86-64-v3, x86_64-unknown-linux-musl (static)",
+              "features": "unsafe_optimizations",
+              "input": "real"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "module": "day04",
+      "source": "years/2024/src/day04.rs",
+      "cases": [
+        {
+          "name": "part1",
+          "part": 1,
+          "scope": "part",
+          "walltime": null,
+          "instructions": {
+            "instructions": 3026459,
+            "estimated_cycles": 3497031,
+            "run": {
+              "revision": "9cfa6aa6bfa4",
+              "dirty": false,
+              "date": "2026-12-01",
+              "machine": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+              "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+              "profile": "bench profile (release, lto, debug info), target-cpu x86-64-v3, x86_64-unknown-linux-musl (static)",
+              "features": "unsafe_optimizations",
+              "input": "real"
+            }
+          }
+        },
+        {
+          "name": "part2",
+          "part": 2,
+          "scope": "part",
+          "walltime": null,
+          "instructions": {
+            "instructions": 364858,
+            "estimated_cycles": 402304,
+            "run": {
+              "revision": "9cfa6aa6bfa4",
+              "dirty": false,
+              "date": "2026-12-01",
+              "machine": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+              "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+              "profile": "bench profile (release, lto, debug info), target-cpu x86-64-v3, x86_64-unknown-linux-musl (static)",
+              "features": "unsafe_optimizations",
+              "input": "real"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "module": "day05",
+      "source": "years/2024/src/day05.rs",
+      "cases": [
+        {
+          "name": "part1",
+          "part": 1,
+          "scope": "part",
+          "walltime": null,
+          "instructions": {
+            "instructions": 13808231,
+            "estimated_cycles": 15059515,
+            "run": {
+              "revision": "9cfa6aa6bfa4",
+              "dirty": false,
+              "date": "2026-12-01",
+              "machine": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+              "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+              "profile": "bench profile (release, lto, debug info), target-cpu x86-64-v3, x86_64-unknown-linux-musl (static)",
+              "features": "unsafe_optimizations",
+              "input": "real"
+            }
+          }
+        },
+        {
+          "name": "part2",
+          "part": 2,
+          "scope": "part",
+          "walltime": null,
+          "instructions": {
+            "instructions": 16631232,
+            "estimated_cycles": 18782169,
+            "run": {
+              "revision": "9cfa6aa6bfa4",
+              "dirty": false,
+              "date": "2026-12-01",
+              "machine": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+              "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+              "profile": "bench profile (release, lto, debug info), target-cpu x86-64-v3, x86_64-unknown-linux-musl (static)",
+              "features": "unsafe_optimizations",
+              "input": "real"
+            }
+          }
+        },
+        {
+          "name": "part1_striped_monkey",
+          "part": 1,
+          "scope": "part",
+          "walltime": null,
+          "instructions": {
+            "instructions": 18155950,
+            "estimated_cycles": 21592592,
+            "run": {
+              "revision": "9cfa6aa6bfa4",
+              "dirty": false,
+              "date": "2026-12-01",
+              "machine": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+              "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+              "profile": "bench profile (release, lto, debug info), target-cpu x86-64-v3, x86_64-unknown-linux-musl (static)",
+              "features": "unsafe_optimizations",
+              "input": "real"
+            }
+          }
+        },
+        {
+          "name": "part2_striped_monkey",
+          "part": 2,
+          "scope": "part",
+          "walltime": null,
+          "instructions": {
+            "instructions": 73993282,
+            "estimated_cycles": 85541030,
+            "run": {
+              "revision": "9cfa6aa6bfa4",
+              "dirty": false,
+              "date": "2026-12-01",
+              "machine": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+              "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+              "profile": "bench profile (release, lto, debug info), target-cpu x86-64-v3, x86_64-unknown-linux-musl (static)",
+              "features": "unsafe_optimizations",
+              "input": "real"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "day": 6,
+      "module": "day06",
+      "source": "years/2024/src/day06.rs",
+      "cases": [
+        {
+          "name": "part1",
+          "part": 1,
+          "scope": "part",
+          "walltime": null,
+          "instructions": {
+            "instructions": 1629585,
+            "estimated_cycles": 2304146,
+            "run": {
+              "revision": "9cfa6aa6bfa4",
+              "dirty": false,
+              "date": "2026-12-01",
+              "machine": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+              "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+              "profile": "bench profile (release, lto, debug info), target-cpu x86-64-v3, x86_64-unknown-linux-musl (static)",
+              "features": "unsafe_optimizations",
+              "input": "real"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "day": 7,
+      "module": "day07",
+      "source": "years/2024/src/day07.rs",
+      "cases": [
+        {
+          "name": "part1",
+          "part": 1,
+          "scope": "part",
+          "walltime": null,
+          "instructions": {
+            "instructions": 12454442,
+            "estimated_cycles": 16919798,
+            "run": {
+              "revision": "9cfa6aa6bfa4",
+              "dirty": false,
+              "date": "2026-12-01",
+              "machine": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+              "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+              "profile": "bench profile (release, lto, debug info), target-cpu x86-64-v3, x86_64-unknown-linux-musl (static)",
+              "features": "unsafe_optimizations",
+              "input": "real"
+            }
+          }
+        },
+        {
+          "name": "part2",
+          "part": 2,
+          "scope": "part",
+          "walltime": null,
+          "instructions": {
+            "instructions": 506828445,
+            "estimated_cycles": 655472138,
+            "run": {
+              "revision": "9cfa6aa6bfa4",
+              "dirty": false,
+              "date": "2026-12-01",
+              "machine": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+              "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+              "profile": "bench profile (release, lto, debug info), target-cpu x86-64-v3, x86_64-unknown-linux-musl (static)",
+              "features": "unsafe_optimizations",
+              "input": "real"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "day": 8,
+      "module": "day08",
+      "source": "years/2024/src/day08.rs",
+      "cases": [
+        {
+          "name": "part1",
+          "part": 1,
+          "scope": "part",
+          "walltime": null,
+          "instructions": {
+            "instructions": 320595,
+            "estimated_cycles": 427501,
+            "run": {
+              "revision": "9cfa6aa6bfa4",
+              "dirty": false,
+              "date": "2026-12-01",
+              "machine": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+              "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+              "profile": "bench profile (release, lto, debug info), target-cpu x86-64-v3, x86_64-unknown-linux-musl (static)",
+              "features": "unsafe_optimizations",
+              "input": "real"
+            }
+          }
+        },
+        {
+          "name": "part2",
+          "part": 2,
+          "scope": "part",
+          "walltime": null,
+          "instructions": {
+            "instructions": 368653,
+            "estimated_cycles": 478814,
+            "run": {
+              "revision": "9cfa6aa6bfa4",
+              "dirty": false,
+              "date": "2026-12-01",
+              "machine": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+              "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+              "profile": "bench profile (release, lto, debug info), target-cpu x86-64-v3, x86_64-unknown-linux-musl (static)",
+              "features": "unsafe_optimizations",
+              "input": "real"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "day": 9,
+      "module": "day09",
+      "source": "years/2024/src/day09.rs",
+      "cases": [
+        {
+          "name": "part1",
+          "part": 1,
+          "scope": "part",
+          "walltime": null,
+          "instructions": {
+            "instructions": 2685700,
+            "estimated_cycles": 2931732,
+            "run": {
+              "revision": "9cfa6aa6bfa4",
+              "dirty": false,
+              "date": "2026-12-01",
+              "machine": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+              "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+              "profile": "bench profile (release, lto, debug info), target-cpu x86-64-v3, x86_64-unknown-linux-musl (static)",
+              "features": "unsafe_optimizations",
+              "input": "real"
+            }
+          }
+        },
+        {
+          "name": "part2",
+          "part": 2,
+          "scope": "part",
+          "walltime": null,
+          "instructions": {
+            "instructions": 1202551201,
+            "estimated_cycles": 1693784666,
+            "run": {
+              "revision": "9cfa6aa6bfa4",
+              "dirty": false,
+              "date": "2026-12-01",
+              "machine": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+              "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+              "profile": "bench profile (release, lto, debug info), target-cpu x86-64-v3, x86_64-unknown-linux-musl (static)",
+              "features": "unsafe_optimizations",
+              "input": "real"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "day": 10,
+      "module": "day10",
+      "source": "years/2024/src/day10.rs",
+      "cases": [
+        {
+          "name": "part1",
+          "part": 1,
+          "scope": "part",
+          "walltime": null,
+          "instructions": {
+            "instructions": 1251807,
+            "estimated_cycles": 1767766,
+            "run": {
+              "revision": "9cfa6aa6bfa4",
+              "dirty": false,
+              "date": "2026-12-01",
+              "machine": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+              "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+              "profile": "bench profile (release, lto, debug info), target-cpu x86-64-v3, x86_64-unknown-linux-musl (static)",
+              "features": "unsafe_optimizations",
+              "input": "real"
+            }
+          }
+        },
+        {
+          "name": "part2",
+          "part": 2,
+          "scope": "part",
+          "walltime": null,
+          "instructions": {
+            "instructions": 767384,
+            "estimated_cycles": 1126893,
+            "run": {
+              "revision": "9cfa6aa6bfa4",
+              "dirty": false,
+              "date": "2026-12-01",
+              "machine": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+              "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+              "profile": "bench profile (release, lto, debug info), target-cpu x86-64-v3, x86_64-unknown-linux-musl (static)",
+              "features": "unsafe_optimizations",
+              "input": "real"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
