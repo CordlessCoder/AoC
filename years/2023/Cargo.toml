@@ -1,0 +1,30 @@
+[package]
+name = "aoc-2023"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+doctest = false
+
+[features]
+unsafe_optimizations = []
+dhat-heap = ["aoc-harness/dhat-heap"]
+# The std::simd variant of day 1. Needs a nightly toolchain.
+nightly = []
+
+[dependencies]
+aoc-harness.workspace = true
+regex = { version = "1.13.2", default-features = false, features = ["std", "perf"] }
+winnow = { version = "1.0.5", features = ["simd"] }
+
+[dev-dependencies]
+gungraun.workspace = true
+
+[[bench]]
+name = "instructions"
+harness = false
+
+[[bench]]
+name = "walltime"
+harness = false

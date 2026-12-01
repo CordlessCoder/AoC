@@ -1,0 +1,28 @@
+[package]
+name = "aoc-2024"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+doctest = false
+
+[features]
+unsafe_optimizations = []
+dhat-heap = ["aoc-harness/dhat-heap"]
+
+[dependencies]
+aoc-harness.workspace = true
+itertools = "0.15.0"
+winnow = { version = "1.0.5", features = ["simd"] }
+
+[dev-dependencies]
+gungraun.workspace = true
+
+[[bench]]
+name = "instructions"
+harness = false
+
+[[bench]]
+name = "walltime"
+harness = false
