@@ -152,6 +152,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "aoc-2026"
+version = "0.1.0"
+dependencies = [
+ "aoc-harness",
+ "gungraun",
+]
+
+[[package]]
 name = "aoc-harness"
 version = "0.1.0"
 dependencies = [
