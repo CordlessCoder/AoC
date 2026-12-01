@@ -261,6 +261,19 @@ fn time(def: &YearDef, days: &[Day], all: bool, store: bool, kind: InputKind) ->
                 .is_none_or(|stored| stored.walltime.is_none())
         })
         .collect();
+    for &day in days {
+        let entry = find_day(def, day)?;
+        if entry.cases.is_empty() {
+            bail!(
+                "{} day {day} has no parts registered for benchmarking. List them in the \
+                 registry in years/{}/src/lib.rs, e.g. `{} => {} [part1(1) = part_one],`",
+                def.year,
+                def.year,
+                day.get(),
+                entry.module
+            );
+        }
+    }
     if selected.is_empty() {
         println!(
             "Every registered case already has a stored time. \
