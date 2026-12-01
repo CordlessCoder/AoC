@@ -36,9 +36,15 @@ When a failure comes from solution code (a panic, `todo!()`, a wrong answer on a
 
 Correctness and style checks (clippy, rustfmt, review skills) cover harness code. On solution code, report only the warnings that break the build or CI, by location, without proposing the fix.
 
-## When the user asks for help with a solution
+## When the user asks for involvement
 
-The request must state the scope: which year, day and part, and what kind of involvement (a hint, a review, a bug location, a full solution). If the scope is missing or ambiguous, ask before reading or touching solution code. Stay inside the stated scope and answer nothing beyond it. A request to review part 1 is not a request to look at part 2, and a request for a hint is not a request for code.
+Any of the above is available on request. That includes, for example:
+
+- a hint, a bug location, a review or a full solution for one part
+- feedback on implementations written for a comparison, including how they differ across languages
+- explaining a set of solutions, the problems they solve, and how the approaches relate
+
+The request must state the scope: which years, days and parts, and what kind of involvement. If the scope is missing or ambiguous, ask before reading or touching solution code. Stay inside the stated scope and answer nothing beyond it. A request to review part 1 is not a request to look at part 2, and a request for a hint is not a request for code. Explaining or comparing solutions reveals their approach, so keep to the puzzles the request names.
 
 Permission does not carry over. A scope granted for one day or one conversation covers only that day and that conversation.
 
