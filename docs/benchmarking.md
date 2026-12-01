@@ -38,10 +38,12 @@ Both write to `target/criterion`, so either one serves as the baseline for the o
 Setup:
 
 ```sh
-sudo pacman -S valgrind                                 # or your distribution's package
+sudo pacman -S valgrind musl                            # Debian and Ubuntu: valgrind musl-tools
 cargo install gungraun-runner --version 0.20.1          # must match gungraun in Cargo.toml
 rustup target add x86_64-unknown-linux-musl
 ```
+
+`musl` provides `musl-gcc`, which a C dependency of Criterion needs when building for the musl target.
 
 The benchmark builds for the static musl target. Some distributions (CachyOS's x86-64-v4 and znver4 repositories) compile glibc's dynamic loader with AVX-512, and valgrind cannot run any dynamically linked program on them. A static musl binary never loads the system's glibc. Allocation goes through musl's allocator, so the counts of allocation-heavy parts include it.
 
