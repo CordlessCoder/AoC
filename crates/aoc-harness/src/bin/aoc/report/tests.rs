@@ -198,7 +198,7 @@ fn missing_measurements_never_read_as_zero() {
     }
     let chart = &outputs[Path::new("reports/2031/day01-part1-solver.svg")];
     assert!(!chart.contains("broken") && !chart.contains("missing"));
-    assert!(chart.contains("Not shown: 1 failed, 1 unavailable or unverified."));
+    assert!(chart.contains("Not shown: 1 failed, 1 unavailable. See the table."));
 }
 
 #[test]

@@ -632,9 +632,18 @@ fn comparison_chart(comparison: &ComparisonSnapshot, result: &ComparisonResult) 
         .collect();
     let rest = not_ranked(result);
     let footnote = (!rest.is_empty()).then(|| {
-        let failed = rest.iter().filter(|r| r.status == Status::Failed).count();
-        let other = rest.len() - failed;
-        format!("Not shown: {failed} failed, {other} unavailable or unverified. See the table.")
+        let count = |status| rest.iter().filter(|r| r.status == status).count();
+        let groups: Vec<String> = [
+            (Status::Failed, "failed"),
+            (Status::Unavailable, "unavailable"),
+            (Status::Unverified, "unverified"),
+            (Status::Ok, "without a time"),
+        ]
+        .into_iter()
+        .filter(|&(status, _)| count(status) > 0)
+        .map(|(status, label)| format!("{} {label}", count(status)))
+        .collect();
+        format!("Not shown: {}. See the table.", groups.join(", "))
     });
     let title = format!(
         "{} day {} part {}, {} mode",
