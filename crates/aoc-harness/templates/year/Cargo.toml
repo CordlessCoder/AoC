@@ -1,0 +1,26 @@
+[package]
+name = "aoc-%YEAR%"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+doctest = false
+
+[features]
+unsafe_optimizations = []
+dhat-heap = ["aoc-harness/dhat-heap"]
+
+[dependencies]
+aoc-harness.workspace = true
+
+[dev-dependencies]
+gungraun.workspace = true
+
+[[bench]]
+name = "instructions"
+harness = false
+
+[[bench]]
+name = "walltime"
+harness = false

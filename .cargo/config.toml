@@ -1,15 +1,28 @@
+# Entry points. Each runs the `aoc` binary from crates/aoc-harness, which builds and runs only
+# the selected year's package. Commands that take a date accept `--year YEAR`; without it the
+# year comes from AOC_YEAR, then from default_year in aoc.toml.
 [alias]
-today = "run --quiet --release --features today -- today"
-scaffold = "run --quiet --release -- scaffold"
-download = "run --quiet --release -- download"
-read = "run --quiet --release -- read"
+today = "run --quiet --release -p aoc-harness -- today"
+scaffold = "run --quiet --release -p aoc-harness -- scaffold"
+download = "run --quiet --release -p aoc-harness -- download"
+read = "run --quiet --release -p aoc-harness -- read"
 
-solve = "run --release -F unsafe_optimizations -- solve"
-solve_safe = "run --quiet --release -- solve"
-all = "run --quiet --release -F unsafe_optimizations -- all"
-all_safe = "run --quiet --release -- all"
-time = "run --quiet --release -F unsafe_optimizations -- time"
-time_safe = "run --quiet --release -- time"
+# `solve` and `all` build in debug mode unless given --release. The unsafe_optimizations
+# feature applies to release builds only, so debug runs keep the checked code paths.
+solve = "run --quiet --release -p aoc-harness -- solve --release-features unsafe_optimizations"
+solve_safe = "run --quiet --release -p aoc-harness -- solve"
+all = "run --quiet --release -p aoc-harness -- all --release-features unsafe_optimizations"
+all_safe = "run --quiet --release -p aoc-harness -- all"
 
-[env]
-AOC_YEAR = "2025"
+# Measurements build with the bench profile.
+time = "run --quiet --release -p aoc-harness -- time -F unsafe_optimizations"
+time_safe = "run --quiet --release -p aoc-harness -- time"
+instructions = "run --quiet --release -p aoc-harness -- instructions -F unsafe_optimizations"
+instructions_safe = "run --quiet --release -p aoc-harness -- instructions"
+
+
+# One portable instruction-set level for every build in this workspace, so wall-clock times and
+# instruction counts measure the same code. It comes after a user-level target-cpu=native and
+# overrides it: native can emit AVX-512, which valgrind cannot execute.
+[target.x86_64-unknown-linux-gnu]
+rustflags = ["-C", "target-cpu=x86-64-v3"]

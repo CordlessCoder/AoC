@@ -1,0 +1,203 @@
+//! `cargo scaffold`: a new day module wired into its year package. The first day of a year also
+//! creates the package, which the workspace's `years/*` member glob picks up.
+
+use std::fs::{self, OpenOptions};
+use std::io::Write;
+use std::path::Path;
+
+use anyhow::{Context, Result, bail};
+use aoc_harness::config::Config;
+use aoc_harness::{Day, Year, paths};
+
+const DAY_TEMPLATE: &str = include_str!("../../../templates/day.rs");
+const YEAR_FILES: [(&str, &str); 5] = [
+    (
+        "Cargo.toml",
+        include_str!("../../../templates/year/Cargo.toml"),
+    ),
+    ("src/lib.rs", include_str!("../../../templates/year/lib.rs")),
+    (
+        "src/main.rs",
+        include_str!("../../../templates/year/main.rs"),
+    ),
+    (
+        "benches/instructions.rs",
+        include_str!("../../../templates/year/instructions.rs"),
+    ),
+    (
+        "benches/walltime.rs",
+        include_str!("../../../templates/year/walltime.rs"),
+    ),
+];
+
+pub fn scaffold(config: &Config, year: Year, day: Day, overwrite: bool) -> Result<()> {
+    config.check_day(year, day)?;
+    let dir = paths::year_dir(year);
+    if !dir.join("Cargo.toml").is_file() {
+        create_year(&dir, year)?;
+    }
+
+    let module = day.module();
+    let module_path = dir.join("src").join(format!("{module}.rs"));
+    let mut options = OpenOptions::new();
+    options.write(true).truncate(true);
+    if overwrite {
+        options.create(true);
+    } else {
+        options.create_new(true);
+    }
+    let mut file = options
+        .open(&module_path)
+        .with_context(|| format!("creating {}", paths::show(&module_path)))?;
+    file.write_all(
+        DAY_TEMPLATE
+            .replace("%DAY_NUMBER%", &day.get().to_string())
+            .as_bytes(),
+    )?;
+    println!("Created module file \"{}\"", paths::show(&module_path));
+
+    let lib_path = dir.join("src/lib.rs");
+    let lib = fs::read_to_string(&lib_path)?;
+    let wired = wire_day(&lib, day)
+        .with_context(|| format!("adding {module} to {}", paths::show(&lib_path)))?;
+    if wired != lib {
+        fs::write(&lib_path, wired)?;
+        println!("Registered {module} in \"{}\"", paths::show(&lib_path));
+    }
+
+    let example_path = paths::example_path(year, day, None);
+    fs::create_dir_all(example_path.parent().expect("example has a directory"))?;
+    if !example_path.exists() {
+        fs::write(&example_path, "")?;
+        println!(
+            "Created empty example file \"{}\"",
+            paths::show(&example_path)
+        );
+    }
+
+    println!("---");
+    println!("🎄 Type `cargo solve {day} --year {year}` to run your solution.");
+    Ok(())
+}
+
+fn create_year(dir: &Path, year: Year) -> Result<()> {
+    for (path, template) in YEAR_FILES {
+        let path = dir.join(path);
+        fs::create_dir_all(path.parent().expect("template paths have a directory"))?;
+        fs::write(&path, template.replace("%YEAR%", &year.to_string()))?;
+    }
+    println!("Created package \"aoc-{year}\" in \"{}\"", paths::show(dir));
+    Ok(())
+}
+
+/// Adds `pub mod dayNN;` and the registry entry `N => dayNN [],` to a year's `lib.rs`, each in
+/// day order. A day already present is left as it is.
+fn wire_day(lib: &str, day: Day) -> Result<String> {
+    let module = day.module();
+    let mut lines: Vec<String> = lib.lines().map(str::to_owned).collect();
+
+    let declaration = format!("pub mod {module};");
+    if !lines.iter().any(|line| line.trim() == declaration) {
+        let existing: Vec<usize> = (0..lines.len())
+            .filter(|&i| module_of_declaration(&lines[i]).is_some())
+            .collect();
+        let index = match existing.iter().find(|&&i| {
+            module_of_declaration(&lines[i]).is_some_and(|other| other > module.as_str())
+        }) {
+            Some(&before) => before,
+            None => match existing.last() {
+                Some(&last) => last + 1,
+                // First day: after the crate doc comment and any other module declarations.
+                None => {
+                    let after = lines
+                        .iter()
+                        .rposition(|line| line.starts_with("//!") || line.starts_with("pub mod "))
+                        .map_or(0, |i| i + 1);
+                    lines.insert(after, String::new());
+                    after + 1
+                }
+            },
+        };
+        lines.insert(index, declaration);
+    }
+
+    let start = lines
+        .iter()
+        .position(|line| line.trim() == "days: [")
+        .context("no `days: [` line in the registry")?;
+    let end = start
+        + lines[start..]
+            .iter()
+            .position(|line| line.trim() == "],")
+            .context("no `],` closing the registry's days")?;
+    let entries = start + 1..end;
+    let already = lines[entries.clone()]
+        .iter()
+        .any(|line| registry_day(line) == Some(day.get()));
+    if !already {
+        let indent = lines[start].len() - lines[start].trim_start().len() + 4;
+        let entry = format!("{:indent$}{} => {module} [],", "", day.get());
+        let position = entries
+            .clone()
+            .find(|&i| registry_day(&lines[i]).is_some_and(|other| other > day.get()))
+            .unwrap_or(end);
+        lines.insert(position, entry);
+    }
+
+    if lines.iter().filter(|line| line.trim() == "days: [").count() != 1 {
+        bail!("expected exactly one registry");
+    }
+    let mut out = lines.join("\n");
+    out.push('\n');
+    Ok(out)
+}
+
+fn module_of_declaration(line: &str) -> Option<&str> {
+    let name = line.strip_prefix("pub mod ")?.strip_suffix(';')?;
+    (name.len() == 5 && name.starts_with("day")).then_some(name)
+}
+
+fn registry_day(line: &str) -> Option<u8> {
+    line.trim().split_once(" => ")?.0.parse().ok()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const FRESH: &str = include_str!("../../../templates/year/lib.rs");
+
+    #[test]
+    fn wires_days_in_order() {
+        let fresh = FRESH.replace("%YEAR%", "2031");
+        let day = |d| Day::new(d).unwrap();
+        let one = wire_day(&fresh, day(3)).unwrap();
+        let two = wire_day(&one, day(1)).unwrap();
+        let three = wire_day(&two, day(12)).unwrap();
+        assert_eq!(
+            wire_day(&three, day(12)).unwrap(),
+            three,
+            "wiring twice changes nothing"
+        );
+
+        let mods: Vec<&str> = three.lines().filter(|l| l.starts_with("pub mod")).collect();
+        assert_eq!(mods, ["pub mod day01;", "pub mod day03;", "pub mod day12;"]);
+        let entries: Vec<&str> = three
+            .lines()
+            .map(str::trim)
+            .filter(|l| l.contains(" => day"))
+            .collect();
+        assert_eq!(
+            entries,
+            ["1 => day01 [],", "3 => day03 [],", "12 => day12 [],"]
+        );
+    }
+
+    #[test]
+    fn keeps_existing_registry_entries() {
+        let lib = "pub mod day01;\n\nmacro_rules! registry {\n    days: [\n        1 => day01 [part1(1) = part_one],\n    ],\n}\n";
+        let wired = wire_day(lib, Day::new(2).unwrap()).unwrap();
+        assert!(wired.contains("1 => day01 [part1(1) = part_one],\n        2 => day02 [],"));
+        assert!(wired.starts_with("pub mod day01;\npub mod day02;\n"));
+    }
+}

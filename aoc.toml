@@ -1,0 +1,7 @@
+# Year used when a command gets no --year. AOC_YEAR in the environment overrides it.
+default_year = 2026
+
+# Puzzles per event. Each entry applies from its year until the next entry.
+[event_days]
+2015 = 25
+2025 = 12
