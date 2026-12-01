@@ -27,10 +27,10 @@ fn input_iter(input: &str) -> impl Iterator<Item = Pos> {
     })
 }
 
-#[cfg(test)]
-const CONNECTIONS: usize = 10;
-#[cfg(not(test))]
-const CONNECTIONS: usize = 1000;
+/// The puzzle joins the 1000 closest pairs, but only 10 in its 20-box example.
+fn connection_count(boxes: usize) -> usize {
+    if boxes <= 20 { 10 } else { 1000 }
+}
 
 pub fn part_one(input: &str) -> Option<u64> {
     let positions: Vec<Pos> = input_iter(input).collect();
@@ -39,11 +39,12 @@ pub fn part_one(input: &str) -> Option<u64> {
     let mut connections: Vec<(usize, usize)> = (1..positions.len())
         .flat_map(|max| (0..max).map(move |min| (min, max)))
         .collect();
+    let count = connection_count(positions.len());
     let sort_key = |&(a, b): &(usize, usize)| positions[a].distance_squared(positions[b]);
-    connections.select_nth_unstable_by_key(CONNECTIONS, sort_key);
-    connections.truncate(CONNECTIONS);
+    connections.select_nth_unstable_by_key(count, sort_key);
+    connections.truncate(count);
     connections.sort_unstable_by_key(sort_key);
-    for (first_idx, second_idx) in connections.into_iter().take(CONNECTIONS) {
+    for (first_idx, second_idx) in connections.into_iter().take(count) {
         let [first, second] = groups.get_disjoint_mut([first_idx, second_idx]).unwrap();
         let (min, max) = if first.get() < second.get() {
             (first, second)
