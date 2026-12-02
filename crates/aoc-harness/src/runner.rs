@@ -113,7 +113,13 @@ fn solve(def: &YearDef, day: Day, submit: Option<Part>, kind: InputKind) -> Resu
     for part in [Part::ONE, Part::TWO] {
         let input = paths::read(def.year(), day, Some(part), kind)?;
         let (outcome, took) = run_part(entry, part, &input);
-        print_result(part, &outcome, took, &checker.verdict(day, part, &outcome));
+        print_result(
+            &format!("Part {part}"),
+            &outcome,
+            took,
+            &checker.verdict(day, part, &outcome),
+        );
+        checker.inline(entry, part, &outcome);
         if submit == Some(part) {
             let Outcome::Answer(answer) = outcome else {
                 bail!("part {part} has no answer to submit");
@@ -126,8 +132,8 @@ fn solve(def: &YearDef, day: Day, submit: Option<Part>, kind: InputKind) -> Resu
     checker.finish()
 }
 
-/// Checks answers on examples against `data/examples/<year>/answers.toml`. A wrong answer fails
-/// the command; an unsolved part does not.
+/// Checks answers on examples against `data/examples/<year>/answers.toml`, including the inline
+/// examples there. A wrong answer fails the command; an unsolved part does not.
 struct ExampleCheck {
     answers: Option<ExampleAnswers>,
     wrong: std::cell::Cell<usize>,
@@ -145,28 +151,56 @@ impl ExampleCheck {
         })
     }
 
-    /// Text to print after the part's result.
+    /// Text to print after the part's result on its example file.
     fn verdict(&self, day: Day, part: Part, outcome: &Outcome) -> String {
         let Some(answers) = &self.answers else {
             return String::new();
         };
         match (answers.get(day, part), outcome) {
-            (Some(want), Outcome::Answer(got)) if got == want => " ✓".into(),
-            (Some(want), Outcome::Answer(_)) => {
+            (Some(want), outcome) => self.judge(want, outcome, false),
+            (None, Outcome::Answer(_)) => " (no recorded answer)".into(),
+            (None, _) => String::new(),
+        }
+    }
+
+    /// Text comparing an outcome with the recorded answer. Returning no answer or panicking
+    /// counts as wrong only when `missing_is_wrong`.
+    fn judge(&self, want: &str, outcome: &Outcome, missing_is_wrong: bool) -> String {
+        match outcome {
+            Outcome::Answer(got) if got == want => " ✓".into(),
+            Outcome::Answer(_) => {
                 self.wrong.set(self.wrong.get() + 1);
                 format!(" ✗ expected {want}")
             }
-            (Some(_), _) => String::new(),
-            (None, Outcome::Answer(_)) => " (no recorded answer)".into(),
-            (None, _) => String::new(),
+            Outcome::Unsolved | Outcome::Panicked if missing_is_wrong => {
+                self.wrong.set(self.wrong.get() + 1);
+                format!(" (expected {want})")
+            }
+            Outcome::Unsolved | Outcome::Panicked => String::new(),
+        }
+    }
+
+    /// Runs the part on the day's inline examples, one indented line each, once it has answered
+    /// its example file. From then on no answer, or a panic, is a wrong answer.
+    fn inline(&self, entry: &DayEntry, part: Part, outcome: &Outcome) {
+        let Some(answers) = &self.answers else {
+            return;
+        };
+        let Outcome::Answer(_) = outcome else {
+            return;
+        };
+        for example in answers.inline(entry.day(), part) {
+            let (outcome, took) = run_part(entry, part, example.input);
+            let verdict = self.judge(example.answer, &outcome, true);
+            print_result(&format!("  {}", example.label()), &outcome, took, &verdict);
         }
     }
 
     fn finish(&self) -> Result<()> {
         match self.wrong.get() {
             0 => Ok(()),
-            1 => bail!("1 part gave a wrong answer on its example"),
-            n => bail!("{n} parts gave wrong answers on their examples"),
+            1 => bail!("1 example gave a wrong answer"),
+            n => bail!("{n} examples gave wrong answers"),
         }
     }
 }
@@ -195,8 +229,7 @@ fn run_part(entry: &DayEntry, part: Part, input: &str) -> (Outcome, Duration) {
     (outcome, took)
 }
 
-fn print_result(part: Part, outcome: &Outcome, took: Duration, verdict: &str) {
-    let label = format!("Part {part}");
+fn print_result(label: &str, outcome: &Outcome, took: Duration, verdict: &str) {
     match outcome {
         Outcome::Answer(result) if result.contains('\n') => {
             println!("{label}: ▼ ({took:.1?}){verdict}");
@@ -205,8 +238,8 @@ fn print_result(part: Part, outcome: &Outcome, took: Duration, verdict: &str) {
         Outcome::Answer(result) => {
             println!("{label}: {ANSI_BOLD}{result}{ANSI_RESET} ({took:.1?}){verdict}");
         }
-        Outcome::Unsolved => println!("{label}: ✖"),
-        Outcome::Panicked => println!("{label}: ✖ panicked"),
+        Outcome::Unsolved => println!("{label}: ✖{verdict}"),
+        Outcome::Panicked => println!("{label}: ✖ panicked{verdict}"),
     }
 }
 
@@ -227,11 +260,12 @@ fn all(def: &YearDef, kind: InputKind) -> Result<()> {
                         total += took;
                     }
                     print_result(
-                        part,
+                        &format!("Part {part}"),
                         &outcome,
                         took,
                         &checker.verdict(entry.day(), part, &outcome),
                     );
+                    checker.inline(entry, part, &outcome);
                 }
                 Err(error) => println!("Part {part}: no input ({})", paths::show(&error.path)),
             }

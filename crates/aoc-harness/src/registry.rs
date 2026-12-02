@@ -21,10 +21,11 @@
 //! ```
 //!
 //! Every listed day is solved by `solve` and `all`, which call its `part_one` and `part_two`.
-//! Each bracketed case also gets a test, `examples::dayNN_<case>`, that checks it on its example
-//! against `data/examples/<year>/answers.toml`. The bracketed cases are what gets benchmarked: `cargo time`, the Criterion `walltime` target
-//! and the Gungraun `instructions` target all read them, so part 1 can be benchmarked while part
-//! 2 is still a stub. A case is `name(kind) = function`, where the function path is relative to
+//! Each bracketed part case also gets a test, `examples::dayNN_<case>`, that checks it on its
+//! examples against `data/examples/<year>/answers.toml`; see [`crate::answers`]. The bracketed
+//! cases are what gets benchmarked: `cargo time`, the Criterion `walltime` target and the
+//! Gungraun `instructions` target all read them, so part 1 can be benchmarked while part 2 is
+//! still a stub. A case is `name(kind) = function`, where the function path is relative to
 //! the day module and `kind` is the part it answers (`1` or `2`), `parse` for parsing alone, or
 //! `shared` for work both parts use. Case names become report identities such as
 //! `2025/day02/part1`.
@@ -182,7 +183,7 @@ macro_rules! define_year {
         ),*];
 
         /// One test per registered part case, e.g. `examples::day01_part1`, checking it on its
-        /// example against `data/examples/<year>/answers.toml`.
+        /// examples against `data/examples/<year>/answers.toml`.
         #[cfg(test)]
         mod examples {
             $($(
@@ -214,7 +215,7 @@ macro_rules! define_year {
             $crate::registry::read_example($year, day, Some(part))
         }
 
-        /// Runs a part on its example and checks the answer recorded in
+        /// Runs a part on its examples and checks the answers recorded in
         /// `data/examples/<year>/answers.toml`; see `aoc_harness::answers`.
         #[track_caller]
         pub fn check_example<T: ::std::fmt::Display>(

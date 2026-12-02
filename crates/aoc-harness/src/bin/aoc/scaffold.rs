@@ -177,12 +177,13 @@ fn wire_day(lib: &str, day: Day) -> Result<String> {
 }
 
 /// Adds an empty `[dayNN]` table to an example answers file, in day order. A day that already
-/// has a table is left as it is.
+/// has a table, or inline examples (`[[dayNN.examples]]`), is left as it is.
 fn add_answers_table(text: &str, day: Day) -> String {
     let header = |line: &str| -> Option<u8> {
-        line.trim()
-            .strip_prefix("[day")?
-            .strip_suffix(']')?
+        let name = line.trim().strip_prefix('[')?.trim_start_matches('[');
+        name.split(['.', ']'])
+            .next()?
+            .strip_prefix("day")?
             .parse()
             .ok()
     };
@@ -266,6 +267,12 @@ mod tests {
             add_answers_table(&three, day(1)),
             three,
             "existing table left alone"
+        );
+        let inline = "[day01]\npart1 = \"3\"\n\n[[day01.examples]]\ninput = \"x\"\npart1 = \"1\"\n\n[[day04.examples]]\ninput = \"y\"\npart1 = \"2\"\n";
+        assert_eq!(add_answers_table(inline, day(4)), inline);
+        assert_eq!(
+            add_answers_table(inline, day(2)),
+            inline.replace("[[day04", "[day02]\n\n[[day04")
         );
     }
 
