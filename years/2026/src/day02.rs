@@ -11,42 +11,45 @@ enum Color {
 
 impl Color {
     const COUNT: u8 = 6;
-    const COLORS: [Color; Self::COUNT as usize] = [
-        Color::Red,
-        Color::Orange,
-        Color::Yellow,
-        Color::Green,
-        Color::Blue,
-        Color::Violet,
+    const COLORS: [(u8, Color); Self::COUNT as usize] = [
+        (b'r', Color::Red),
+        (b'o', Color::Orange),
+        (b'y', Color::Yellow),
+        (b'g', Color::Green),
+        (b'b', Color::Blue),
+        (b'v', Color::Violet),
     ];
 
     fn distance(self, other: Self) -> u8 {
-        if self == other {
-            Self::COUNT
+        if other > self {
+            other as u8 - self as u8
         } else {
-            (Self::COUNT + other as u8 - self as u8) % Self::COUNT
+            Self::COUNT + other as u8 - self as u8
         }
     }
 }
 
 fn colors(input: &str) -> impl Iterator<Item = Color> {
-    use Color::*;
-    input.trim().bytes().map(|b| match b {
-        b'r' => Red,
-        b'o' => Orange,
-        b'y' => Yellow,
-        b'g' => Green,
-        b'b' => Blue,
-        b'v' => Violet,
-        _ => unreachable!(),
-    })
+    const COLOR_FROM_NIBBLE: [Color; 16] = {
+        let mut lut = [Color::Red; 16];
+        let mut i = 0;
+        while i < Color::COLORS.len() {
+            let (letter, color) = Color::COLORS[i];
+            lut[(letter & 0xF) as usize] = color;
+            i += 1;
+        }
+        lut
+    };
+    input
+        .trim()
+        .bytes()
+        .map(|b| COLOR_FROM_NIBBLE[(b & 0xF) as usize])
 }
 
 pub fn part_one(input: &str) -> Option<u64> {
-    let mut steps = 0;
-    colors(input).fold(Color::Red, |start, end| {
+    let (steps, _) = colors(input).fold((0, Color::Red), |(mut steps, start), end| {
         steps += start.distance(end) as u32;
-        end
+        (steps, end)
     });
     Some(steps.into())
 }
@@ -60,7 +63,7 @@ pub fn part_two(input: &str) -> Option<u64> {
     let mut distance = 0;
     core::iter::once(0)
         .chain((1..Color::COUNT as usize).rev())
-        .map(|color| (Color::COLORS[color], counts[color]))
+        .map(|color| (Color::COLORS[color].1, counts[color]))
         .filter(|&(_, count)| count != 0)
         .fold(Color::Red, |start, (end, count)| {
             distance += start.distance(end) as u32 + Color::COUNT as u32 * (count - 1);
