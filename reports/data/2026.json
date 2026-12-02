@@ -91,13 +91,13 @@
           "part": 1,
           "scope": "part",
           "walltime": {
-            "estimate_ns": 751.6736764231442,
-            "lower_ns": 750.7491774266265,
-            "upper_ns": 752.6442995569661,
+            "estimate_ns": 292.5431625572171,
+            "lower_ns": 288.26680236727464,
+            "upper_ns": 297.2590359727214,
             "confidence": 0.95,
             "statistic": "slope",
             "run": {
-              "revision": "bedb1db8c76d",
+              "revision": "dc106c9c2d23",
               "dirty": false,
               "date": "2026-12-02",
               "machine": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
@@ -108,11 +108,11 @@
             }
           },
           "instructions": {
-            "instructions": 20060,
-            "estimated_cycles": 24471,
+            "instructions": 4419,
+            "estimated_cycles": 6268,
             "run": {
-              "revision": "926223b1483b",
-              "dirty": true,
+              "revision": "dc106c9c2d23",
+              "dirty": false,
               "date": "2026-12-02",
               "machine": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
               "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25)",
@@ -127,13 +127,13 @@
           "part": 2,
           "scope": "part",
           "walltime": {
-            "estimate_ns": 587.6224041339475,
-            "lower_ns": 586.2030151723106,
-            "upper_ns": 589.4216455648966,
+            "estimate_ns": 508.0903179076013,
+            "lower_ns": 503.55533895513906,
+            "upper_ns": 512.645031927119,
             "confidence": 0.95,
             "statistic": "slope",
             "run": {
-              "revision": "bedb1db8c76d",
+              "revision": "dc106c9c2d23",
               "dirty": false,
               "date": "2026-12-02",
               "machine": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
@@ -144,11 +144,11 @@
             }
           },
           "instructions": {
-            "instructions": 10563,
-            "estimated_cycles": 14444,
+            "instructions": 4469,
+            "estimated_cycles": 7273,
             "run": {
-              "revision": "926223b1483b",
-              "dirty": true,
+              "revision": "dc106c9c2d23",
+              "dirty": false,
               "date": "2026-12-02",
               "machine": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
               "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25)",
