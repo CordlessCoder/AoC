@@ -136,20 +136,33 @@ fn wire_day(lib: &str, day: Day) -> Result<String> {
         .iter()
         .position(|line| line.trim() == "days: [")
         .context("no `days: [` line in the registry")?;
-    let end = start
-        + lines[start..]
-            .iter()
-            .position(|line| line.trim() == "],")
-            .context("no `],` closing the registry's days")?;
-    let entries = start + 1..end;
-    let already = lines[entries.clone()]
+    // Entries can span lines and carry `#[cfg(...)]` cases, so the list ends where the bracket
+    // depth opened by `days: [` returns to zero, and only lines at depth one start an entry.
+    let mut depth = 1;
+    let mut entries = Vec::new();
+    let mut end = None;
+    for (i, line) in lines.iter().enumerate().skip(start + 1) {
+        if depth == 1 && registry_day(line).is_some() {
+            entries.push(i);
+        }
+        depth += line.matches('[').count();
+        depth = depth
+            .checked_sub(line.matches(']').count())
+            .context("unbalanced brackets in the registry's days")?;
+        if depth == 0 {
+            end = Some(i);
+            break;
+        }
+    }
+    let end = end.context("no `]` closing the registry's days")?;
+    let already = entries
         .iter()
-        .any(|line| registry_day(line) == Some(day.get()));
+        .any(|&i| registry_day(&lines[i]) == Some(day.get()));
     if !already {
         let indent = lines[start].len() - lines[start].trim_start().len() + 4;
         let entry = format!("{:indent$}{} => {module} [],", "", day.get());
         let position = entries
-            .clone()
+            .into_iter()
             .find(|&i| registry_day(&lines[i]).is_some_and(|other| other > day.get()))
             .unwrap_or(end);
         lines.insert(position, entry);
@@ -262,5 +275,18 @@ mod tests {
         let wired = wire_day(lib, Day::new(2).unwrap()).unwrap();
         assert!(wired.contains("1 => day01 [part1(1) = part_one],\n        2 => day02 [],"));
         assert!(wired.starts_with("pub mod day01;\npub mod day02;\n"));
+    }
+
+    #[test]
+    fn wires_around_multi_line_entries() {
+        let lib = "pub mod day01;\npub mod day03;\n\nmacro_rules! registry {\n    days: [\n        1 => day01 [\n            part1(1) = part_one,\n            #[cfg(feature = \"nightly\")]\n            simd(1) = simd,\n        ],\n        3 => day03 [\n            part1(1) = part_one,\n        ],\n    ],\n}\n";
+        let day = |d| Day::new(d).unwrap();
+        let two = wire_day(lib, day(2)).unwrap();
+        assert!(two.contains("            simd(1) = simd,\n        ],\n        2 => day02 [],\n        3 => day03 [\n"));
+        let four = wire_day(&two, day(4)).unwrap();
+        assert!(four.contains(
+            "            part1(1) = part_one,\n        ],\n        4 => day04 [],\n    ],\n}\n"
+        ));
+        assert_eq!(wire_day(&four, day(4)).unwrap(), four);
     }
 }
