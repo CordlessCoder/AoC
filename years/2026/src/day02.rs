@@ -76,28 +76,28 @@ pub fn part_one_simd<S: Simd>(simd: S, input: &str) -> Option<u64> {
         }
         lut
     };
+    let input = input.trim_ascii();
 
     let mut block = 0;
+    // Use signed SIMD as x86 has no unsigned greater than
     let rank_lut = S::i8s::block_splat(u8x16::simd_from(simd, RANK_REFERENCE_VECTOR).cast_signed());
 
     let mut remaining = input.as_bytes();
     while remaining.len() > S::u8s::LEN {
-        // Use signed SIMD as x86 has no unsigned greather than
         let chunk = key_simd::<S>(S::u8s::from_slice(simd, &remaining[..S::u8s::LEN]));
         let next_neighbors =
             key_simd::<S>(S::u8s::from_slice(simd, &remaining[1..][..S::u8s::LEN]));
         let ranked_chunk = rank_lut.swizzle_dyn_within_blocks(chunk);
         let ranked_next_neighbors = rank_lut.swizzle_dyn_within_blocks(next_neighbors);
 
-        let non_increasing_mask = ranked_next_neighbors.simd_le(ranked_chunk);
+        let non_increasing_mask = !ranked_next_neighbors.simd_gt(ranked_chunk);
         let non_increasing = non_increasing_mask.to_bitmask().count_ones();
 
         remaining = &remaining[S::u8s::LEN..];
         block += non_increasing;
     }
 
-    let first_waypoint = colors(input.as_bytes()).next()?;
-    if first_waypoint == Color::Red {
+    if let Some(Color::Red) = colors(input.as_bytes()).next() {
         block += 1;
     }
 

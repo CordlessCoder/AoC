@@ -91,13 +91,13 @@
           "part": 1,
           "scope": "part",
           "walltime": {
-            "estimate_ns": 28.19356237725238,
-            "lower_ns": 27.387287652985115,
-            "upper_ns": 29.089530349651525,
+            "estimate_ns": 21.13229784429309,
+            "lower_ns": 21.051307059295585,
+            "upper_ns": 21.23924812034858,
             "confidence": 0.95,
             "statistic": "slope",
             "run": {
-              "revision": "8efdf6b2cffb",
+              "revision": "3a91dc8c635a",
               "dirty": true,
               "date": "2026-12-02",
               "machine": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
@@ -108,10 +108,10 @@
             }
           },
           "instructions": {
-            "instructions": 958,
-            "estimated_cycles": 1591,
+            "instructions": 985,
+            "estimated_cycles": 1545,
             "run": {
-              "revision": "8efdf6b2cffb",
+              "revision": "3a91dc8c635a",
               "dirty": true,
               "date": "2026-12-02",
               "machine": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
@@ -127,13 +127,13 @@
           "part": 2,
           "scope": "part",
           "walltime": {
-            "estimate_ns": 4.3207178002305815,
-            "lower_ns": 4.217109463544045,
-            "upper_ns": 4.435698309047647,
+            "estimate_ns": 3.115759338248508,
+            "lower_ns": 3.106234551084673,
+            "upper_ns": 3.1258529111545785,
             "confidence": 0.95,
             "statistic": "slope",
             "run": {
-              "revision": "8efdf6b2cffb",
+              "revision": "3a91dc8c635a",
               "dirty": true,
               "date": "2026-12-02",
               "machine": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
@@ -147,7 +147,7 @@
             "instructions": 296,
             "estimated_cycles": 827,
             "run": {
-              "revision": "8efdf6b2cffb",
+              "revision": "3a91dc8c635a",
               "dirty": true,
               "date": "2026-12-02",
               "machine": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
