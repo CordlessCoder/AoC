@@ -9,16 +9,16 @@ Criterion's estimate of the time from the input string in memory to the answer, 
 Measured in several runs:
 
 - day01/part1, day01/part2: `bedb1db8c76d`, 2026-12-02, AMD RYZEN AI MAX+ 395 w/ Radeon 8060S, rustc 1.100.1 (20ddd0171 2026-11-25), bench profile (release, lto, debug info), target-cpu x86-64-v3, features: unsafe_optimizations, real input
-- day02/part1, day02/part2: `dc106c9c2d23`, 2026-12-02, AMD RYZEN AI MAX+ 395 w/ Radeon 8060S, rustc 1.100.1 (20ddd0171 2026-11-25), bench profile (release, lto, debug info), target-cpu x86-64-v3, features: unsafe_optimizations, real input
+- day02/part1, day02/part2: `5bd2786fd91f` with uncommitted changes, 2026-12-02, AMD RYZEN AI MAX+ 395 w/ Radeon 8060S, rustc 1.100.1 (20ddd0171 2026-11-25), bench profile (release, lto, debug info), target-cpu x86-64-v3, features: unsafe_optimizations, real input
 
 ![Measured parts of 2026 ranked from slowest to fastest, with confidence intervals](slowest.svg)
 
 | Day | Part 1 | Part 2 |
 | :-- | --: | --: |
 | [Day 1](../../years/2026/src/day01.rs) | 7.44 µs (7.43–7.45) | 7.06 µs (7.05–7.07) |
-| [Day 2](../../years/2026/src/day02.rs) | 293 ns (288–297) | 508 ns (504–513) |
+| [Day 2](../../years/2026/src/day02.rs) | 249 ns (247–251) | 3.11 ns (3.07–3.17) |
 
-Sum of the measured parts: 15.3 µs (4 of 4 benchmarked parts measured).
+Sum of the measured parts: 14.8 µs (4 of 4 benchmarked parts measured).
 
 ## Instructions per solve
 
@@ -27,9 +27,9 @@ Instructions Callgrind counted for one solve, same boundary as above. Estimated 
 Measured in several runs:
 
 - day01/part1, day01/part2: `0147d889a2d1`, 2026-12-01, AMD RYZEN AI MAX+ 395 w/ Radeon 8060S, rustc 1.100.1 (20ddd0171 2026-11-25), bench profile (release, lto, debug info), target-cpu x86-64-v3, x86_64-unknown-linux-musl (static), features: unsafe_optimizations, real input
-- day02/part1, day02/part2: `dc106c9c2d23`, 2026-12-02, AMD RYZEN AI MAX+ 395 w/ Radeon 8060S, rustc 1.100.1 (20ddd0171 2026-11-25), bench profile (release, lto, debug info), target-cpu x86-64-v3, x86_64-unknown-linux-musl (static), features: unsafe_optimizations, real input
+- day02/part1, day02/part2: `5bd2786fd91f` with uncommitted changes, 2026-12-02, AMD RYZEN AI MAX+ 395 w/ Radeon 8060S, rustc 1.100.1 (20ddd0171 2026-11-25), bench profile (release, lto, debug info), target-cpu x86-64-v3, x86_64-unknown-linux-musl (static), features: unsafe_optimizations, real input
 
 | Day | Part 1 | Part 2 | Part 1, est. cycles | Part 2, est. cycles |
 | :-- | --: | --: | --: | --: |
 | 1 | 240,323 | 228,813 | 301,623 | 285,305 |
-| 2 | 4,419 | 4,469 | 6,268 | 7,273 |
+| 2 | 4,389 | 296 | 5,928 | 759 |
