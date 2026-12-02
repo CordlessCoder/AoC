@@ -1,3 +1,35 @@
 [day01]
 part1 = "186276"
 part2 = "193050"
+
+[day02]
+part1 = "16"
+part2 = "25"
+
+[[day02.examples]]
+input = "roygbv"
+part1 = "11"
+
+[[day02.examples]]
+input = "vbgyor"
+part1 = "30"
+
+[[day02.examples]]
+input = "vvvvvv"
+part1 = "35"
+
+[[day02.examples]]
+input = "rybryb"
+part2 = "32"
+
+[[day02.examples]]
+input = "vrvbvg"
+part2 = "33"
+
+[[day02.examples]]
+input = "groovyyoyo"
+part2 = "55"
+
+[[day02.examples]]
+input = "roygbvroygbvroygbv"
+part2 = "103"
