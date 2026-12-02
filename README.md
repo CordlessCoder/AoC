@@ -15,7 +15,7 @@ Each year's report has the time and instruction count of every part, and the com
 | 2023 | 3 | 0 of 4 | 4 of 4 | [2023](reports/2023/README.md) | – |
 | 2024 | 10 | 0 of 19 | 19 of 19 | [2024](reports/2024/README.md) | – |
 | 2025 | 11 | 0 of 20 | 20 of 20 | [2025](reports/2025/README.md) | – |
-| 2026 | 2 | 2 of 4 | 4 of 4 | [2026](reports/2026/README.md) | – |
+| 2026 | 2 | 4 of 4 | 4 of 4 | [2026](reports/2026/README.md) | – |
 
 <!-- benchmarks:end -->
 
