@@ -8,18 +8,18 @@ Criterion's estimate of the time from the input string in memory to the answer, 
 
 Measured in several runs:
 
-- day01/part1, day01/part2: `262d96ac9453` with uncommitted changes, 2026-12-03, AMD RYZEN AI MAX+ 395 w/ Radeon 8060S, rustc 1.100.1 (20ddd0171 2026-11-25), bench profile (release, lto, debug info), target-cpu x86-64-v3, features: unsafe_optimizations, real input
+- day01/part1, day01/part2: `3324871a01a1` with uncommitted changes, 2026-12-03, AMD RYZEN AI MAX+ 395 w/ Radeon 8060S, rustc 1.100.1 (20ddd0171 2026-11-25), bench profile (release, lto, debug info), target-cpu x86-64-v3, features: unsafe_optimizations, real input
 - day02/part1, day02/part2: `3a91dc8c635a` with uncommitted changes, 2026-12-02, AMD RYZEN AI MAX+ 395 w/ Radeon 8060S, rustc 1.100.1 (20ddd0171 2026-11-25), bench profile (release, lto, debug info), target-cpu x86-64-v3, features: unsafe_optimizations, real input
 
 ![Measured parts of 2026 ranked from slowest to fastest, with confidence intervals](slowest.svg)
 
 | Day | Part 1 | Part 2 |
 | :-- | --: | --: |
-| [Day 1](../../years/2026/src/day01.rs) | 8.47 µs (8.44–8.49) | 8.66 µs (8.62–8.71) |
+| [Day 1](../../years/2026/src/day01.rs) | 4.15 µs (4.13–4.18) | 4.15 µs (4.12–4.19) |
 | [Day 2](../../years/2026/src/day02.rs) | 21.1 ns (21.1–21.2) | 3.12 ns (3.11–3.13) |
 | [Day 3](../../years/2026/src/day03.rs) | not benchmarked | not benchmarked |
 
-Sum of the measured parts: 17.2 µs (4 of 4 benchmarked parts measured).
+Sum of the measured parts: 8.33 µs (4 of 4 benchmarked parts measured).
 
 ## Instructions per solve
 

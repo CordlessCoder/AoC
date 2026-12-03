@@ -24,14 +24,28 @@ fn get_highest<const N: usize, T: Ord + Copy + Debug>(mut data: impl Iterator<It
 /// Each ID that occurs, as `(count, id)`. IDs index an array, so nothing is hashed, and ties
 /// break by ID on every run.
 fn by_count(input: &str) -> Option<[u16; MAX_ID as usize]> {
+    'fast: {
+        let mut counts = [0; _];
+        let (chunks, tail) = input.trim_ascii_start().as_bytes().as_chunks();
+        if !tail.is_empty() {
+            break 'fast;
+        }
+        let mut invalid = false;
+        for &[hundreds, tens, ones, newline] in chunks {
+            let dec = |b: u8| b.wrapping_sub(b'0');
+            let [hundreds, tens, ones] = [hundreds, tens, ones].map(dec);
+            let id = hundreds as usize * 100 + tens as usize * 10 + ones as usize;
+            invalid |= tens > 9 || newline != b'\n';
+            counts[id] += 1;
+        }
+        if invalid {
+            break 'fast;
+        };
+        return Some(counts);
+    }
     let mut counts = [0; _];
     for line in input.lines() {
-        let id = if let &[hundreds, tens, ones] = line.as_bytes() {
-            let dec = |b: u8| b.saturating_sub(b'0') as usize;
-            dec(hundreds) * 100 + dec(tens) * 10 + dec(ones)
-        } else {
-            line.parse().unwrap()
-        };
+        let id: usize = line.parse().unwrap();
         counts[id] += 1;
     }
     Some(counts)
