@@ -33,3 +33,6 @@ part2 = "55"
 [[day02.examples]]
 input = "roygbvroygbvroygbv"
 part2 = "103"
+
+[day03]
+part1 = "5"

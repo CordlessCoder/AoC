@@ -2,6 +2,7 @@
 
 pub mod day01;
 pub mod day02;
+pub mod day03;
 
 /// Every day here is solved by `cargo solve` and `cargo all`. The bracketed cases are the ones
 /// `cargo time` and the benchmark targets measure; see `aoc_harness::registry`.
@@ -20,6 +21,7 @@ macro_rules! registry {
                     part1(1) = part_one,
                     part2(2) = part_two,
                 ],
+                3 => day03 [],
             ],
         }
     };
