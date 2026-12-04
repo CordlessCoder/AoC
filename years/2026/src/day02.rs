@@ -1,55 +1,12 @@
+use crate::Color;
 use fearless_simd::{Level, Simd, SimdBase, SimdFrom, SimdInt, SimdMask, dispatch, u8x16};
 
-#[repr(u8)]
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
-enum Color {
-    Red,
-    Orange,
-    Yellow,
-    Green,
-    Blue,
-    Violet,
-}
-
-impl Color {
-    const COUNT: u8 = 6;
-    const COLORS: [(u8, Color); Self::COUNT as usize] = [
-        (b'r', Color::Red),
-        (b'o', Color::Orange),
-        (b'y', Color::Yellow),
-        (b'g', Color::Green),
-        (b'b', Color::Blue),
-        (b'v', Color::Violet),
-    ];
-    const fn key(byte: u8) -> u8 {
-        (byte >> 2) & 0b111
-    }
-
-    const COLOR_FROM_NIBBLE: [Color; 8] = {
-        let mut lut = [Color::Red; 8];
-        let mut i = 0;
-        while i < Color::COLORS.len() {
-            let (letter, color) = Color::COLORS[i];
-            lut[Color::key(letter) as usize] = color;
-            i += 1;
-        }
-        let mut i = 0;
-        while i < Color::COLORS.len() {
-            let (letter, color) = Color::COLORS[i];
-            assert!(lut[Color::key(letter) as usize] as u8 == color as u8);
-            i += 1;
-        }
-        lut
-    };
-
-    #[inline(always)]
-    const fn from_byte(b: u8) -> Self {
-        Self::COLOR_FROM_NIBBLE[Color::key(b) as usize]
-    }
-}
-
 fn colors(input: &[u8]) -> impl DoubleEndedIterator<Item = Color> {
-    input.trim_ascii().iter().copied().map(Color::from_byte)
+    input
+        .trim_ascii()
+        .iter()
+        .copied()
+        .map(Color::from_byte_infallible)
 }
 
 // `Level::baseline()` is the level this build enables at compile time (AVX2 under the workspace's
@@ -71,7 +28,11 @@ pub fn part_one_simd<S: Simd>(simd: S, input: &str) -> Option<u64> {
         let mut lut = [0; _];
         let mut i = 0;
         while i < lut.len() {
-            lut[i] = Color::COLOR_FROM_NIBBLE[i % Color::COLOR_FROM_NIBBLE.len()] as u8;
+            let color = match Color::COLOR_FROM_NIBBLE[i % Color::COLOR_FROM_NIBBLE.len()] {
+                Some(color) => color,
+                _ => Color::Red,
+            };
+            lut[i] = color as u8;
             i += 1;
         }
         lut
