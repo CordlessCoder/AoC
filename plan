@@ -1,0 +1,72 @@
+Both parts give the right answers on the example and on your input. They also match an independent reference on 3,000 random inputs. Nearly all the time goes into parsing. With an AVX2 parse and a SIMD filter on the counts, each part drops from 189,915 to 11,888 instructions, and from 217,530 to 21,123 estimated cycles.
+
+Correctness
+
+There are three edge cases. Your input hits none of them.
+
+- Fewer than three distinct IDs panics. get_highest fills its first three slots with unwrap() (years/2026/src/day01.rs:39). by_count always returns Some, so its Option and the ? at lines 93 and 119 never return None.
+- An ID of 1000 or more panics on the index at line 66. Your IDs are three digits, but the puzzle doesn't promise a limit, and the example uses two-digit IDs.
+- Ties at the cut-off are broken inconsistently. A later ID never displaces an earlier one with the same count, so the lower ID usually wins. Among the first three IDs it's the other way round: the lowest is dropped first. With 101, 102 and 103 twice each and 104 three times, part 1 keeps 102, 103 and 104. This only matters when the answer is ambiguous anyway, and your input has no tie at either cut-off.
+
+One change fixes the first and third: start the three slots with placeholder entries that lose to every real ID, instead of filling them with the first three IDs. If a placeholder is still there at the end, the input had fewer than three IDs, and you can return None.
+
+Where the time goes
+
+by_count is 94.5% of each part. Most of that is lines() searching for newlines: callgrind charges about 91K of the 190K instructions to memchr and the code that splits on '\n'. Your selection is about 10K.
+
+Faster approaches, biggest gain first
+
+1. Walk fixed 4-byte records instead of lines. Every line in your input is three digits and a newline, so you can step 4 bytes at a time without looking for newlines. The example has two-digit IDs, so you need a shape check with your current parser as the fallback:
+- The length must be a multiple of 4, or one less (no final newline).
+- Every fourth byte must be a newline.
+
+AND the check into a flag inside the loop and act on it once at the end, rather than branching on each record. This alone, in plain scalar code, gets each part to about 47.7K instructions. In that version LLVM loads the four bytes separately and spends about 16 instructions per record.
+
+2. Index by BCD with one pext. Load each record as a u32. BMI2's pext gathers the three digit nibbles into a 12-bit value: the ID in binary-coded decimal.
+- Count into a 4,096-entry array indexed by that value, and convert only the three winners to decimal.
+- Byte-swap the record first so that BCD order matches numeric order and lowest-ID tie-breaking still holds. A movbe load does the swap at no extra cost.
+- x86-64-v3 includes BMI2. pext is fast on Zen 3 and later, including your Zen 5. It's microcoded and slow on Zen 1 and 2.
+
+The parse needs no SIMD, but the selection then has 2,560 slots to scan instead of 1,008.
+
+3. Parse 8 records per AVX2 load.
+- Two instructions turn 8 records into their values: maddubs with the weights 100, 10, 1, 0 (repeated per record), then madd against ones.
+- The ASCII digits add a constant 48 × 111 = 5,328, so subtract it once per vector instead of masking each digit.
+- The newline check is one byte compare and a movemask, which must equal 0x88888888.
+- The increments stay scalar, 8 per vector.
+
+fearless_simd has no public multiply-add; it uses maddubs only internally. A fearless_simd version would do the decimal step on 32-bit lanes with and, shift, multiply and add. That costs about 1.5K more instructions.
+
+4. Filter the counts with SIMD before selecting. Compare 16 counts at a time against the weakest of the three you're keeping. Only lanes that beat it go through the insertion. The threshold rises within the first few vectors, and after that most vectors have no hits.
+- AVX2 has no unsigned compare, so use max or min followed by an equality compare, as you did on day 2.
+- Part 2 needs one more compare to skip IDs that never occur.
+
+This takes selection from about 10.2K instructions to about 1.0K.
+
+One idea I didn't measure: for part 2, count down with wrapping subtraction. IDs that never occur then hold the smallest value, so part 2 can reuse part 1's selection with no zero check.
+
+Figures
+
+These are callgrind runs with cache simulation on your input, using the same profile, target CPU and musl build as cargo instructions. Your row matches the harness's own count.
+
+┌─────────────────────────────────────────────────────────────────────┬─────────────────────┬────────────────────┬─────────────────────┬────────────────────┐
+│                               Variant                               │ Part 1 instructions │ Part 1 est. cycles │ Part 2 instructions │ Part 2 est. cycles │
+├─────────────────────────────────────────────────────────────────────┼─────────────────────┼────────────────────┼─────────────────────┼────────────────────┤
+│ Yours                                                               │             189,915 │            217,530 │             189,886 │            217,520 │
+├─────────────────────────────────────────────────────────────────────┼─────────────────────┼────────────────────┼─────────────────────┼────────────────────┤
+│ Fixed-width scalar, your selection                                  │              47,746 │             65,715 │              47,712 │             65,630 │
+├─────────────────────────────────────────────────────────────────────┼─────────────────────┼────────────────────┼─────────────────────┼────────────────────┤
+│ Fixed-width scalar, SIMD selection                                  │              38,509 │             55,319 │              38,547 │             55,377 │
+├─────────────────────────────────────────────────────────────────────┼─────────────────────┼────────────────────┼─────────────────────┼────────────────────┤
+│ AVX2 multiply-add, your selection                                   │              21,125 │             31,519 │              21,091 │             31,468 │
+├─────────────────────────────────────────────────────────────────────┼─────────────────────┼────────────────────┼─────────────────────┼────────────────────┤
+│ pext, SIMD selection                                                │              14,707 │             23,749 │              14,867 │             23,901 │
+├─────────────────────────────────────────────────────────────────────┼─────────────────────┼────────────────────┼─────────────────────┼────────────────────┤
+│ AVX2 on 32-bit lanes (as fearless_simd would do it), SIMD selection │              13,382 │             22,719 │              13,420 │             22,743 │
+├─────────────────────────────────────────────────────────────────────┼─────────────────────┼────────────────────┼─────────────────────┼────────────────────┤
+│ AVX2 multiply-add, SIMD selection                                   │              11,888 │             21,123 │              11,926 │             21,181 │
+└─────────────────────────────────────────────────────────────────────┴─────────────────────┴────────────────────┴─────────────────────┴────────────────────┘
+
+Estimated cycles stay well above instruction counts because they also count memory reads and writes, and every increment reads and writes the counts array.
+
+Every prototype matched the reference on the example, your input and the 3,000 random inputs. The random inputs covered two-digit, three-digit and mixed-width IDs, with and without a final newline. I've deleted the prototypes, and nothing in the repo changed.
