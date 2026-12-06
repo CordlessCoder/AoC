@@ -10,7 +10,7 @@ use std::fs;
 use std::process::ExitCode;
 use std::time::SystemTime;
 
-use anyhow::{Context, Result};
+use anyhow::{Context, Result, bail};
 use aoc_harness::config::Config;
 use aoc_harness::paths::{self, InputKind};
 use aoc_harness::provenance::{self, Provenance};
@@ -109,25 +109,26 @@ fn store(year: Year, registry: &RegistryInfo, since: SystemTime, run: RunInfo) -
     let mut stored = 0;
     for day in &registry.days {
         for case in &day.cases {
-            let path = root
-                .join(&day.module)
-                .join(format!("{}.{id}", case.name))
-                .join("summary.json");
-            let Ok(modified) = fs::metadata(&path).and_then(|m| m.modified()) else {
-                continue;
-            };
-            if modified < since {
+            let group = root.join(&day.module);
+            let cold = read_counts(&group.join(format!("{}.{id}_cold", case.name)), since)?;
+            let warm = read_counts(&group.join(format!("{}.{id}_warm", case.name)), since)?;
+            if cold.is_none() && warm.is_none() {
                 continue;
             }
-            let summary: Summary = serde_json::from_str(&fs::read_to_string(&path)?)
-                .with_context(|| format!("parsing {}", paths::show(&path)))?;
-            let (instructions, estimated_cycles) = summary
-                .callgrind_totals()
-                .with_context(|| format!("no Callgrind totals in {}", paths::show(&path)))?;
+            let (Some((instructions, cold_estimated_cycles)), Some((_, warm_estimated_cycles))) =
+                (cold, warm)
+            else {
+                bail!(
+                    "select both cold and warm runs to store {}::{}",
+                    day.module,
+                    case.name
+                );
+            };
             let entry = snapshot.case_mut(&day.module, &case.name).expect("synced");
             entry.instructions = Some(Instructions {
                 instructions,
-                estimated_cycles,
+                cold_estimated_cycles,
+                warm_estimated_cycles,
                 run: run.clone(),
             });
             stored += 1;
@@ -135,6 +136,24 @@ fn store(year: Year, registry: &RegistryInfo, since: SystemTime, run: RunInfo) -
     }
     snapshot.save()?;
     Ok(stored)
+}
+
+fn read_counts(dir: &std::path::Path, since: SystemTime) -> Result<Option<(u64, Option<u64>)>> {
+    let path = dir.join("summary.json");
+    let modified = match fs::metadata(&path).and_then(|m| m.modified()) {
+        Ok(modified) => modified,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(None),
+        Err(error) => return Err(error).with_context(|| format!("reading {}", paths::show(&path))),
+    };
+    if modified < since {
+        return Ok(None);
+    }
+    let summary: Summary = serde_json::from_str(&fs::read_to_string(&path)?)
+        .with_context(|| format!("parsing {}", paths::show(&path)))?;
+    let counts = summary
+        .callgrind_totals()
+        .with_context(|| format!("no Callgrind totals in {}", paths::show(&path)))?;
+    Ok(Some(counts))
 }
 
 /// Gungraun's bench id for a feature set; see `aoc_harness::bench`.

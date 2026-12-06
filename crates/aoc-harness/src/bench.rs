@@ -5,9 +5,8 @@
 //! benchmark per case (`part1`), so reports and filters read `instructions::day02::part1`.
 //! Results land under `target/gungraun/<package>/instructions/`, which keeps years apart.
 //!
-//! The bench id is the feature set (`unsafe_optimizations` or `default_features`). Gungraun
-//! compares a run with the previous run of the same id, so switching features never compares
-//! across feature sets by accident.
+//! Each feature set has `_cold` and `_warm` runs.
+//! Gungraun keeps their baselines separate.
 
 use crate::date::{Day, Part, Year};
 use crate::paths::{self, InputKind};
@@ -22,6 +21,13 @@ pub fn load_input(year: u16, day: u8, part: u8) -> String {
     let day = Day::new(day).expect("registry day");
     let kind = InputKind::from_env().unwrap_or_else(|error| panic!("{error}"));
     paths::read(year, day, Part::new(part), kind).unwrap_or_else(|error| panic!("{error}"))
+}
+
+#[doc(hidden)]
+pub fn warm_input(year: u16, day: u8, part: u8, solve: fn(&str)) -> String {
+    let input = load_input(year, day, part);
+    solve(&input);
+    input
 }
 
 #[macro_export]
@@ -73,7 +79,7 @@ macro_rules! __instructions {
     ) => {
         $crate::__pastey::paste! {
             mod [<__ $module>] {
-                use $crate::bench::load_input;
+                use $crate::bench::{load_input, warm_input};
                 $(
                     $crate::__instructions_case!(
                         $krate, $module, $year, $day, $case, $kind, $($func)+
@@ -120,18 +126,35 @@ macro_rules! __instructions_case {
         $crate::__instructions_case!(@emit $krate, $module, $year, $day, 0, $case, $($func)+);
     };
     (@emit $krate:tt, $module:ident, $year:literal, $day:literal, $part:literal, $case:ident, $($func:tt)+) => {
-        #[cfg(feature = "unsafe_optimizations")]
-        #[::gungraun::library_benchmark]
-        #[bench::unsafe_optimizations(args = ($year, $day, $part), setup = load_input)]
-        pub fn $case(input: String) {
-            ::std::hint::black_box($krate::$module::$($func)+(::std::hint::black_box(input.as_str())));
-        }
+        $crate::__pastey::paste! {
+            #[unsafe(export_name = concat!("aoc_solve_", stringify!($year), "_", stringify!($module), "_", stringify!($case)))]
+            #[inline(never)]
+            fn [< $case _solve >](input: &str) {
+                ::std::hint::black_box($krate::$module::$($func)+(::std::hint::black_box(input)));
+            }
 
-        #[cfg(not(feature = "unsafe_optimizations"))]
-        #[::gungraun::library_benchmark]
-        #[bench::default_features(args = ($year, $day, $part), setup = load_input)]
-        pub fn $case(input: String) {
-            ::std::hint::black_box($krate::$module::$($func)+(::std::hint::black_box(input.as_str())));
+            // Reset the counters on entry to the final solve, preserving the simulated cache.
+            #[::gungraun::library_benchmark(config = {
+                let entry = concat!("aoc_solve_", stringify!($year), "_", stringify!($module), "_", stringify!($case));
+                let mut config = ::gungraun::LibraryBenchmarkConfig::default();
+                config.tool(
+                    ::gungraun::Callgrind::with_args([format!("--zero-before={entry}")])
+                        .entry_point(::gungraun::EntryPoint::Custom(entry.into()))
+                );
+                config
+            })]
+            #[cfg_attr(feature = "unsafe_optimizations", bench::unsafe_optimizations_cold(
+                args = ($year, $day, $part), setup = load_input))]
+            #[cfg_attr(feature = "unsafe_optimizations", bench::unsafe_optimizations_warm(
+                args = ($year, $day, $part, [< $case _solve >]), setup = warm_input))]
+            #[cfg_attr(not(feature = "unsafe_optimizations"), bench::default_features_cold(
+                args = ($year, $day, $part), setup = load_input))]
+            #[cfg_attr(not(feature = "unsafe_optimizations"), bench::default_features_warm(
+                args = ($year, $day, $part, [< $case _solve >]), setup = warm_input))]
+            pub fn $case(input: String) -> String {
+                [< $case _solve >](input.as_str());
+                input
+            }
         }
     };
 }

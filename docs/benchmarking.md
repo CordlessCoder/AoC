@@ -12,7 +12,7 @@ Each year's `src/lib.rs` lists the cases to benchmark. A case is usually a whole
 
 Every measurement builds with the `bench` profile, which is release with LTO plus debug information. Every build in the workspace targets x86-64-v3 (see `.cargo/config.toml`). A user-level `target-cpu=native` would otherwise apply, and on a CPU with AVX-512 that produces code valgrind cannot run. One instruction-set level also means wall-clock times and instruction counts describe the same machine code.
 
-Some 2025 solutions have an `unsafe_optimizations` feature. `cargo time` and `cargo instructions` enable it, and `cargo time_safe` and `cargo instructions_safe` leave it off. Every snapshot entry records which feature set produced it. Gungraun also names each result after the feature set (`part1.unsafe_optimizations` or `part1.default_features`), so it never compares across feature sets on its own. Criterion has no such guard. When you switch feature sets, give each its own baseline:
+Some 2025 solutions have an `unsafe_optimizations` feature. `cargo time` and `cargo instructions` enable it, and `cargo time_safe` and `cargo instructions_safe` leave it off. Every snapshot entry records which feature set produced it. Gungraun keeps a baseline for each feature set and cache condition, with names such as `part1.unsafe_optimizations_cold` and `part1.default_features_warm`. When you switch feature sets in Criterion, give each its own baseline:
 
 ```sh
 cargo bench -p aoc-2025 --bench walltime -F unsafe_optimizations -- --save-baseline unsafe
@@ -33,7 +33,7 @@ Both write to `target/criterion`, so either one serves as the baseline for the o
 
 ## Instruction counts
 
-`cargo instructions` runs each year's `instructions` bench target under Gungraun, which counts instructions with Callgrind. The counts barely move between runs, which makes them good for checking an optimisation. Callgrind also estimates cycles from a cache model. That estimate is a model, not a measurement of the CPU.
+`cargo instructions` runs each case twice under Callgrind. The cold run measures the first solve after loading the input. The warm run solves once before clearing the counters and measuring the same function again. Callgrind keeps the simulated cache state across the reset. Both cycle figures come from that cache model. The report stores the first solve's instruction count and both cycle estimates. Older snapshots supply only the cold estimate.
 
 Setup:
 

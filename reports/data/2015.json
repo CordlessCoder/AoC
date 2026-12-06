@@ -14,7 +14,7 @@
           "walltime": null,
           "instructions": {
             "instructions": 7151,
-            "estimated_cycles": 8491,
+            "cold_estimated_cycles": 8491,
             "run": {
               "revision": "9cfa6aa6bfa4",
               "dirty": false,
@@ -34,7 +34,7 @@
           "walltime": null,
           "instructions": {
             "instructions": 25479,
-            "estimated_cycles": 27537,
+            "cold_estimated_cycles": 27537,
             "run": {
               "revision": "9cfa6aa6bfa4",
               "dirty": false,
@@ -61,7 +61,7 @@
           "walltime": null,
           "instructions": {
             "instructions": 738959,
-            "estimated_cycles": 959120,
+            "cold_estimated_cycles": 959120,
             "run": {
               "revision": "9cfa6aa6bfa4",
               "dirty": false,
@@ -81,7 +81,7 @@
           "walltime": null,
           "instructions": {
             "instructions": 740959,
-            "estimated_cycles": 961120,
+            "cold_estimated_cycles": 961120,
             "run": {
               "revision": "9cfa6aa6bfa4",
               "dirty": false,
@@ -108,7 +108,7 @@
           "walltime": null,
           "instructions": {
             "instructions": 748448,
-            "estimated_cycles": 1029927,
+            "cold_estimated_cycles": 1029927,
             "run": {
               "revision": "9cfa6aa6bfa4",
               "dirty": false,
@@ -128,7 +128,7 @@
           "walltime": null,
           "instructions": {
             "instructions": 1028535,
-            "estimated_cycles": 1425171,
+            "cold_estimated_cycles": 1425171,
             "run": {
               "revision": "9cfa6aa6bfa4",
               "dirty": false,
@@ -155,7 +155,7 @@
           "walltime": null,
           "instructions": {
             "instructions": 14000,
-            "estimated_cycles": 20761,
+            "cold_estimated_cycles": 20761,
             "run": {
               "revision": "9cfa6aa6bfa4",
               "dirty": false,

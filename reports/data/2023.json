@@ -14,7 +14,7 @@
           "walltime": null,
           "instructions": {
             "instructions": 234685,
-            "estimated_cycles": 272122,
+            "cold_estimated_cycles": 272122,
             "run": {
               "revision": "9cfa6aa6bfa4",
               "dirty": false,
@@ -34,7 +34,7 @@
           "walltime": null,
           "instructions": {
             "instructions": 277408,
-            "estimated_cycles": 299737,
+            "cold_estimated_cycles": 299737,
             "run": {
               "revision": "9cfa6aa6bfa4",
               "dirty": false,
@@ -54,7 +54,7 @@
           "walltime": null,
           "instructions": {
             "instructions": 62394,
-            "estimated_cycles": 66337,
+            "cold_estimated_cycles": 66337,
             "run": {
               "revision": "9cfa6aa6bfa4",
               "dirty": false,
@@ -74,7 +74,7 @@
           "walltime": null,
           "instructions": {
             "instructions": 5305844,
-            "estimated_cycles": 7566107,
+            "cold_estimated_cycles": 7566107,
             "run": {
               "revision": "9cfa6aa6bfa4",
               "dirty": false,
@@ -94,7 +94,7 @@
           "walltime": null,
           "instructions": {
             "instructions": 1164133,
-            "estimated_cycles": 1561045,
+            "cold_estimated_cycles": 1561045,
             "run": {
               "revision": "9cfa6aa6bfa4",
               "dirty": false,
@@ -121,7 +121,7 @@
           "walltime": null,
           "instructions": {
             "instructions": 309230,
-            "estimated_cycles": 404475,
+            "cold_estimated_cycles": 404475,
             "run": {
               "revision": "9cfa6aa6bfa4",
               "dirty": false,
@@ -141,7 +141,7 @@
           "walltime": null,
           "instructions": {
             "instructions": 308860,
-            "estimated_cycles": 404536,
+            "cold_estimated_cycles": 404536,
             "run": {
               "revision": "9cfa6aa6bfa4",
               "dirty": false,
@@ -168,7 +168,7 @@
           "walltime": null,
           "instructions": {
             "instructions": 2406831,
-            "estimated_cycles": 3164017,
+            "cold_estimated_cycles": 3164017,
             "run": {
               "revision": "9cfa6aa6bfa4",
               "dirty": false,

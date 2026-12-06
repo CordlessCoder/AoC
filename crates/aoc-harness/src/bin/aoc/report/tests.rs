@@ -63,7 +63,8 @@ fn year_fixture() -> YearSnapshot {
     let mut counted = case("part1", Some(1), timed(1_500.0, "abc"));
     counted.instructions = Some(Instructions {
         instructions: 1_234_567,
-        estimated_cycles: Some(2_000_000),
+        cold_estimated_cycles: Some(2_000_000),
+        warm_estimated_cycles: Some(1_500_000),
         run: run("abc"),
     });
     YearSnapshot {
@@ -91,6 +92,23 @@ fn year_fixture() -> YearSnapshot {
             ),
         ],
     }
+}
+
+#[test]
+fn legacy_cycles_load_as_cold_only() {
+    let legacy = serde_json::json!({
+        "instructions": 100,
+        "estimated_cycles": 500,
+        "run": run("abc"),
+    });
+    let instructions: Instructions = serde_json::from_value(legacy).unwrap();
+    assert_eq!(instructions.cold_estimated_cycles, Some(500));
+    assert_eq!(instructions.warm_estimated_cycles, None);
+
+    let migrated = serde_json::to_value(instructions).unwrap();
+    assert_eq!(migrated["cold_estimated_cycles"], 500);
+    assert!(migrated.get("warm_estimated_cycles").is_none());
+    assert!(migrated.get("estimated_cycles").is_none());
 }
 
 fn implementation(id: &str, status: Status, median: Option<f64>) -> ImplResult {
@@ -187,6 +205,9 @@ fn missing_measurements_never_read_as_zero() {
         "| [Day 3](../../years/2031/src/day03.rs) | 9.00 ms (8.82–9.27) | not benchmarked |"
     ));
     assert!(year.contains("4 of 5 benchmarked parts measured"));
+    assert!(year.contains(
+        "| 1 | 1,234,567 | not measured | 2,000,000 | 1,500,000 | not measured | not measured |"
+    ));
     let comparison = &outputs[Path::new("reports/2031/day01.md")];
     assert!(comparison.contains("| broken | Lang | failed | because |"));
     assert!(comparison.contains("| missing | Lang | unavailable | because |"));

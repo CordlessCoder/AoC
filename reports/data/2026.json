@@ -30,7 +30,7 @@
           },
           "instructions": {
             "instructions": 67016,
-            "estimated_cycles": 80591,
+            "cold_estimated_cycles": 80591,
             "run": {
               "revision": "3324871a01a1",
               "dirty": true,
@@ -66,7 +66,7 @@
           },
           "instructions": {
             "instructions": 66987,
-            "estimated_cycles": 80479,
+            "cold_estimated_cycles": 80479,
             "run": {
               "revision": "3324871a01a1",
               "dirty": true,
@@ -109,7 +109,7 @@
           },
           "instructions": {
             "instructions": 985,
-            "estimated_cycles": 1545,
+            "cold_estimated_cycles": 1545,
             "run": {
               "revision": "3a91dc8c635a",
               "dirty": true,
@@ -144,12 +144,13 @@
             }
           },
           "instructions": {
-            "instructions": 296,
-            "estimated_cycles": 827,
+            "instructions": 109,
+            "cold_estimated_cycles": 543,
+            "warm_estimated_cycles": 135,
             "run": {
-              "revision": "3a91dc8c635a",
+              "revision": "b4f28f9b099e",
               "dirty": true,
-              "date": "2026-12-02",
+              "date": "2026-12-06",
               "machine": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
               "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25)",
               "profile": "bench profile (release, lto, debug info), target-cpu x86-64-v3, x86_64-unknown-linux-musl (static)",
@@ -209,7 +210,7 @@
           },
           "instructions": {
             "instructions": 1021458,
-            "estimated_cycles": 1252244,
+            "cold_estimated_cycles": 1252244,
             "run": {
               "revision": "d28fad3ab4c7",
               "dirty": true,
@@ -245,7 +246,7 @@
           },
           "instructions": {
             "instructions": 909135,
-            "estimated_cycles": 1073784,
+            "cold_estimated_cycles": 1073784,
             "run": {
               "revision": "d28fad3ab4c7",
               "dirty": true,

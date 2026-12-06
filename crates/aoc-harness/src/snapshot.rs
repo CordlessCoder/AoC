@@ -78,8 +78,12 @@ pub struct Walltime {
 pub struct Instructions {
     /// Callgrind instructions executed per solve.
     pub instructions: u64,
-    /// Callgrind's cache-model cycle estimate, when collected.
-    pub estimated_cycles: Option<u64>,
+    /// Cache-model cycles before any warm-up solve.
+    #[serde(alias = "estimated_cycles", skip_serializing_if = "Option::is_none")]
+    pub cold_estimated_cycles: Option<u64>,
+    /// Cache-model cycles after running the same solve once.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub warm_estimated_cycles: Option<u64>,
     pub run: RunInfo,
 }
 
