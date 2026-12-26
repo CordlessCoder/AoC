@@ -88,7 +88,6 @@ macro_rules! registry {
                 ],
                 3 => day03 [
                     part1(1) = part_one,
-                    part2(2) = part_two,
                 ],
                 4 => day04 [
                     part1(1) = part_one,

@@ -18,10 +18,10 @@ Measured in several runs:
 | :-- | --: | --: |
 | [Day 1](../../years/2026/src/day01.rs) | 4.15 µs (4.13–4.18) | 4.15 µs (4.12–4.19) |
 | [Day 2](../../years/2026/src/day02.rs) | 21.1 ns (21.1–21.2) | 3.12 ns (3.11–3.13) |
-| [Day 3](../../years/2026/src/day03.rs) | not measured | not measured |
+| [Day 3](../../years/2026/src/day03.rs) | not measured | not benchmarked |
 | [Day 4](../../years/2026/src/day04.rs) | 31.4 µs (31.3–31.5) | 74.5 µs (73.4–75.9) |
 
-Sum of the measured parts: 114 µs (6 of 8 benchmarked parts measured).
+Sum of the measured parts: 114 µs (6 of 7 benchmarked parts measured).
 
 ## Instructions per solve
 
@@ -33,5 +33,5 @@ Measured at `6f639a7cf6cf`, 2026-12-07, AMD RYZEN AI MAX+ 395 w/ Radeon 8060S, r
 | :-- | --: | --: | --: | --: | --: | --: |
 | 1 | 66,712 | 66,683 | 79,937 | 77,149 | 79,893 | 77,105 |
 | 2 | 801 | 109 | 1,332 | 924 | 543 | 135 |
-| 3 | 350,366 | 5 | 423,497 | 419,353 | 43 | 9 |
+| 3 | 350,366 | not benchmarked | 423,497 | 419,353 | not benchmarked | not benchmarked |
 | 4 | 1,025,315 | 889,729 | 1,259,943 | 1,259,178 | 1,047,823 | 1,025,579 |
