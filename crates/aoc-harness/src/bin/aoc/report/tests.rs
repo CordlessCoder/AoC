@@ -63,6 +63,7 @@ fn year_fixture() -> YearSnapshot {
     let mut counted = case("part1", Some(1), timed(1_500.0, "abc"));
     counted.instructions = Some(Instructions {
         instructions: 1_234_567,
+        warm_instructions: 1_234_000,
         cold_estimated_cycles: Some(2_000_000),
         warm_estimated_cycles: Some(1_500_000),
         run: run("abc"),
@@ -92,23 +93,6 @@ fn year_fixture() -> YearSnapshot {
             ),
         ],
     }
-}
-
-#[test]
-fn legacy_cycles_load_as_cold_only() {
-    let legacy = serde_json::json!({
-        "instructions": 100,
-        "estimated_cycles": 500,
-        "run": run("abc"),
-    });
-    let instructions: Instructions = serde_json::from_value(legacy).unwrap();
-    assert_eq!(instructions.cold_estimated_cycles, Some(500));
-    assert_eq!(instructions.warm_estimated_cycles, None);
-
-    let migrated = serde_json::to_value(instructions).unwrap();
-    assert_eq!(migrated["cold_estimated_cycles"], 500);
-    assert!(migrated.get("warm_estimated_cycles").is_none());
-    assert!(migrated.get("estimated_cycles").is_none());
 }
 
 fn implementation(id: &str, status: Status, median: Option<f64>) -> ImplResult {

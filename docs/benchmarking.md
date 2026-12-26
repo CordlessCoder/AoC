@@ -33,7 +33,7 @@ Both write to `target/criterion`, so either one serves as the baseline for the o
 
 ## Instruction counts
 
-`cargo instructions` runs each case twice under Callgrind. The cold run measures the first solve after loading the input. The warm run solves once before clearing the counters and measuring the same function again. Callgrind keeps the simulated cache state across the reset. Both cycle figures come from that cache model. The report stores the first solve's instruction count and both cycle estimates. Older snapshots supply only the cold estimate.
+`cargo instructions` runs each case twice under Callgrind. The cold run measures the first solve after loading the input. The warm run solves once before clearing the counters and measuring the same function again. Callgrind keeps the simulated cache state across the reset. Both cycle figures come from that cache model. Freeing the input happens outside the counted region. The snapshot stores both runs' instruction counts and cycle estimates, and the report shows the first solve's instruction count. The two counts differ when the first solve leaves state behind, such as a lazily built table or the allocator's free lists.
 
 Setup:
 

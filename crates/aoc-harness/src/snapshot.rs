@@ -76,13 +76,16 @@ pub struct Walltime {
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Instructions {
-    /// Callgrind instructions executed per solve.
+    /// Callgrind instructions executed by the first solve.
     pub instructions: u64,
-    /// Cache-model cycles before any warm-up solve.
-    #[serde(alias = "estimated_cycles", skip_serializing_if = "Option::is_none")]
+    /// Instructions executed by a repeat solve. State the first solve leaves behind, such as a
+    /// lazily built table or the allocator's free lists, makes this differ from `instructions`.
+    pub warm_instructions: u64,
+    /// Cache-model cycles for the first solve.
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub cold_estimated_cycles: Option<u64>,
-    /// Cache-model cycles after running the same solve once.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Cache-model cycles for the repeat solve.
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub warm_estimated_cycles: Option<u64>,
     pub run: RunInfo,
 }

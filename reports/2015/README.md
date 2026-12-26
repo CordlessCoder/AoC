@@ -10,13 +10,13 @@ Nothing has been timed yet.
 
 ## Instructions per solve
 
-Callgrind counts instructions on the first solve. It estimates cold cycles on that solve and warm cycles after one uncounted solve on the same input.
+Callgrind counts instructions on the first solve. It estimates cold cycles on that solve and warm cycles after one uncounted solve on the same input. Estimated cycles come from Callgrind's cache model, not from the CPU.
 
-Measured at `9cfa6aa6bfa4`, 2026-12-01, AMD RYZEN AI MAX+ 395 w/ Radeon 8060S, rustc 1.100.1 (20ddd0171 2026-11-25), bench profile (release, lto, debug info), target-cpu x86-64-v3, x86_64-unknown-linux-musl (static), features: unsafe_optimizations, real input.
+Measured at `6f639a7cf6cf`, 2026-12-07, AMD RYZEN AI MAX+ 395 w/ Radeon 8060S, rustc 1.100.1 (20ddd0171 2026-11-25), bench profile (release, lto, debug info), target-cpu x86-64-v3, x86_64-unknown-linux-musl (static), features: unsafe_optimizations, real input.
 
 | Day | Part 1 | Part 2 | Part 1, cold est. cycles | Part 1, warm est. cycles | Part 2, cold est. cycles | Part 2, warm est. cycles |
 | :-- | --: | --: | --: | --: | --: | --: |
-| 1 | 7,151 | 25,479 | 8,491 | not measured | 27,537 | not measured |
-| 2 | 738,959 | 740,959 | 959,120 | not measured | 961,120 | not measured |
-| 7 | 748,448 | 1,028,535 | 1,029,927 | not measured | 1,425,171 | not measured |
-| 14 | 14,000 | not benchmarked | 20,761 | not measured | not benchmarked | not benchmarked |
+| 1 | 6,849 | 25,173 | 8,043 | 7,737 | 27,079 | 26,977 |
+| 2 | 740,658 | 742,658 | 960,703 | 959,785 | 962,737 | 961,785 |
+| 7 | 746,783 | 1,027,497 | 1,028,323 | 996,844 | 1,423,839 | 1,384,145 |
+| 14 | 13,558 | not benchmarked | 20,215 | 18,103 | not benchmarked | not benchmarked |

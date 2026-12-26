@@ -508,7 +508,8 @@ fn write_instructions(out: &mut String, snapshot: &YearSnapshot) {
     out.push_str("## Instructions per solve\n\n");
     out.push_str(
         "Callgrind counts instructions on the first solve. It estimates cold cycles on that solve \
-         and warm cycles after one uncounted solve on the same input.\n\n",
+         and warm cycles after one uncounted solve on the same input. Estimated cycles come from \
+         Callgrind's cache model, not from the CPU.\n\n",
     );
     out.push_str(&lines);
     out.push('\n');

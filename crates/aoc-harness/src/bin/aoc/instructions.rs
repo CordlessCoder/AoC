@@ -115,8 +115,10 @@ fn store(year: Year, registry: &RegistryInfo, since: SystemTime, run: RunInfo) -
             if cold.is_none() && warm.is_none() {
                 continue;
             }
-            let (Some((instructions, cold_estimated_cycles)), Some((_, warm_estimated_cycles))) =
-                (cold, warm)
+            let (
+                Some((instructions, cold_estimated_cycles)),
+                Some((warm_instructions, warm_estimated_cycles)),
+            ) = (cold, warm)
             else {
                 bail!(
                     "select both cold and warm runs to store {}::{}",
@@ -127,6 +129,7 @@ fn store(year: Year, registry: &RegistryInfo, since: SystemTime, run: RunInfo) -
             let entry = snapshot.case_mut(&day.module, &case.name).expect("synced");
             entry.instructions = Some(Instructions {
                 instructions,
+                warm_instructions,
                 cold_estimated_cycles,
                 warm_estimated_cycles,
                 run: run.clone(),
