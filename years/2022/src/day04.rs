@@ -1,15 +1,13 @@
-use std::{fs::File, io::Read, num::ParseIntError, str::FromStr};
+//! 2022 day 4, from AoC2022.
 
-fn main() {
-    let mut input = String::new();
-    File::open("input")
-        .expect("Failed to open input file")
-        .read_to_string(&mut input)
-        .expect("Failed to read the contents of input file");
-    let star1 = star1(&input);
-    println!("{star1}");
-    let star2 = star2(&input);
-    println!("{star2}")
+use std::{num::ParseIntError, str::FromStr};
+
+pub fn part_one(input: &str) -> Option<u16> {
+    Some(star1(input))
+}
+
+pub fn part_two(input: &str) -> Option<u16> {
+    Some(star2(input))
 }
 
 fn star1(input: &str) -> u16 {

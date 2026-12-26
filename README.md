@@ -12,6 +12,7 @@ Each year's report has the time and instruction count of every part, and the com
 | Year | Days | Parts timed | Parts counted | Report | Comparisons |
 | :-- | --: | --: | --: | :-- | :-- |
 | 2015 | 4 | 0 of 7 | 7 of 7 | [2015](reports/2015/README.md) | – |
+| 2022 | – | none | none | – | – |
 | 2023 | 3 | 0 of 4 | 4 of 4 | [2023](reports/2023/README.md) | – |
 | 2024 | 10 | 0 of 19 | 19 of 19 | [2024](reports/2024/README.md) | – |
 | 2025 | 11 | 0 of 20 | 20 of 20 | [2025](reports/2025/README.md) | – |
@@ -61,4 +62,4 @@ cargo reports                            # regenerate the reports from reports/d
 
 ## Credits
 
-The harness grew out of Felix Spöttel's [advent-of-code-rust](https://github.com/fspoettel/advent-of-code-rust) template (MIT, see [LICENSE](LICENSE)). The 2015, 2023 and 2024 solutions and the cross-language implementations come from [AoCopt](https://github.com/CordlessCoder/AoCopt), with contributions by Chase Dillard, Aimar Ibarra, Deity, johndavedosn, Evilcoder and StripedMonkey; that code is in the public domain ([comparisons/UNLICENSE](comparisons/UNLICENSE)).
+The harness grew out of Felix Spöttel's [advent-of-code-rust](https://github.com/fspoettel/advent-of-code-rust) template (MIT, see [LICENSE](LICENSE)). The 2015, 2023 and 2024 solutions and the cross-language implementations come from [AoCopt](https://github.com/CordlessCoder/AoCopt), with contributions by Chase Dillard, Aimar Ibarra, Deity, johndavedosn, Evilcoder and StripedMonkey; that code is in the public domain ([comparisons/UNLICENSE](comparisons/UNLICENSE)). The 2022 solutions come from [AoC2022](https://github.com/CordlessCoder/AoC2022), and day 6 there includes versions by b3nny, kappa and Allison.

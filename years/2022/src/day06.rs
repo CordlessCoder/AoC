@@ -1,3 +1,40 @@
+//! 2022 day 6, from AoC2022.
+
+// `find_start` and `allison_find_n_unique` return where the marker starts, and the answer is where
+// it ends.
+
+pub fn part_one(input: &str) -> Option<usize> {
+    find_start(input, 4).map(|start| start + 4)
+}
+
+pub fn part_two(input: &str) -> Option<usize> {
+    find_start(input, 14).map(|start| start + 14)
+}
+
+pub fn part_one_b3nny(input: &str) -> Option<usize> {
+    Some(b3nny_solve(input, 4))
+}
+
+pub fn part_one_kappa(input: &str) -> Option<usize> {
+    kappa(input, 4)
+}
+
+pub fn part_one_allison(input: &str) -> Option<usize> {
+    allison_find_n_unique(input.as_bytes(), 4).map(|start| start + 4)
+}
+
+pub fn part_two_b3nny(input: &str) -> Option<usize> {
+    Some(b3nny_solve(input, 14))
+}
+
+pub fn part_two_kappa(input: &str) -> Option<usize> {
+    kappa(input, 14)
+}
+
+pub fn part_two_allison(input: &str) -> Option<usize> {
+    allison_find_n_unique(input.as_bytes(), 14).map(|start| start + 14)
+}
+
 pub fn find_start(input: &str, length: usize) -> Option<usize> {
     let input = &input[..input.len() - 1].as_bytes();
     let mut counter = 0b0000u32;
@@ -27,7 +64,7 @@ pub fn b3nny_solve(i: &str, num: usize) -> usize {
             let first = w[0];
             let last = w[w.len() - 1];
             filter ^= 1 << (last - b'a');
-            let res = filter.count_ones() == num as _;
+            let res = filter.count_ones() == num as u32;
             filter ^= 1 << (first - b'a');
             res
         })

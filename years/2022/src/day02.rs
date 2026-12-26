@@ -1,7 +1,9 @@
-use std::{
-    error::Error,
-    io::{stdin, BufRead},
-};
+//! 2022 day 2, from AoC2022.
+
+/// AoC2022 kept only its part 2 program.
+pub fn part_one(_input: &str) -> Option<i32> {
+    None
+}
 
 #[derive(Debug, Clone, Copy)]
 pub enum OPTIONS {
@@ -103,26 +105,18 @@ impl From<&str> for OUTCOME {
     }
 }
 
-fn main() -> Result<(), Box<dyn Error>> {
+pub fn part_two(input: &str) -> Option<i32> {
     use OUTCOME::*;
-    let mut buf = String::new();
     let mut acc = Vec::new();
-    let data = loop {
-        let mut stdin = stdin().lock();
-        let n = stdin.read_line(&mut buf)?;
-        if n == 0 {
-            break acc;
-        }
-        let (opponent, _you, outcome) = {
-            let (opponent, you) = buf.split_at(1);
+    for line in input.lines() {
+        let (opponent, outcome) = {
+            let (opponent, outcome) = line.split_at(1);
             (
                 OPTIONS::from(opponent.trim()),
-                OPTIONS::from(you.trim()),
-                OUTCOME::from(you.trim()),
+                OUTCOME::from(outcome.trim()),
             )
         };
         let you = OPTIONS::from((&opponent, &outcome));
-        println!("{outcome:?}");
         let value = {
             let outval = match outcome {
                 Win => 6,
@@ -133,9 +127,6 @@ fn main() -> Result<(), Box<dyn Error>> {
             outval + choiceval
         };
         acc.push(value);
-        buf.clear()
-    };
-    let total = data.iter().fold(0, |acc, x| acc + x);
-    println!("Total: {total}");
-    Ok(())
+    }
+    Some(acc.iter().fold(0, |acc, x| acc + x))
 }

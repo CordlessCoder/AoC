@@ -1,15 +1,11 @@
-use std::{fs::File, io::Read};
+//! 2022 day 5, from AoC2022.
 
-fn main() {
-    let mut input = String::new();
-    File::open("input")
-        .expect("Failed to open input file")
-        .read_to_string(&mut input)
-        .expect("Failed to read the contents of the input file");
-    let star1 = star1(&input);
-    println!("{star1}");
-    let star2 = star2(&input);
-    println!("{star2}");
+pub fn part_one(input: &str) -> Option<String> {
+    Some(star1(input))
+}
+
+pub fn part_two(input: &str) -> Option<String> {
+    Some(star2(input))
 }
 
 fn star1(input: &str) -> String {

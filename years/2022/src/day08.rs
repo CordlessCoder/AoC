@@ -1,3 +1,13 @@
+//! 2022 day 8, from AoC2022.
+
+pub fn part_one(input: &str) -> Option<usize> {
+    Some(solve(input))
+}
+
+pub fn part_two(_input: &str) -> Option<usize> {
+    None
+}
+
 type DigitSet = u8;
 
 #[derive(Debug)]
@@ -27,7 +37,7 @@ impl Tree {
     ) {
         use Tree::*;
         let Unknown(height) = grid[position.0][position.1] else {
-            return ()
+            return ();
         };
         grid[position.0][position.1] = Self::decide(position, size, height, &grid)
     }
