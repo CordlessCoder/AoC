@@ -12,7 +12,7 @@ Each year's report has the time and instruction count of every part, and the com
 | Year | Days | Parts timed | Parts counted | Report | Comparisons |
 | :-- | --: | --: | --: | :-- | :-- |
 | 2015 | 4 | 0 of 7 | 7 of 7 | [2015](reports/2015/README.md) | – |
-| 2022 | – | none | none | – | – |
+| 2022 | 7 | 0 of 12 | 12 of 12 | [2022](reports/2022/README.md) | – |
 | 2023 | 3 | 0 of 4 | 4 of 4 | [2023](reports/2023/README.md) | – |
 | 2024 | 10 | 0 of 19 | 19 of 19 | [2024](reports/2024/README.md) | – |
 | 2025 | 11 | 0 of 20 | 20 of 20 | [2025](reports/2025/README.md) | – |
